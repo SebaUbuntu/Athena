@@ -12,6 +12,7 @@ import android.util.Log
 import androidx.security.state.SecurityPatchState
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -36,7 +37,7 @@ class SecurityModule(private val context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_security_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_security
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_security.asImage()
 
     override val requiredPermissions = arrayOf(
         Manifest.permission.INTERNET,

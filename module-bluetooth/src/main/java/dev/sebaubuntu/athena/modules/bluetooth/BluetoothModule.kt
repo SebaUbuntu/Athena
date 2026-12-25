@@ -13,6 +13,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -39,7 +40,7 @@ class BluetoothModule(private val context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_bluetooth_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth.asImage()
 
     override val requiredPermissions = buildList {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -82,7 +83,8 @@ class BluetoothModule(private val context: Context) : Module {
                                     Element.Item(
                                         name = it.address,
                                         title = LocalizedString(it.name),
-                                        drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth,
+                                        image = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth
+                                            .asImage(),
                                         value = Value(it.address),
                                     )
                                 },

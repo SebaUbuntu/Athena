@@ -53,7 +53,7 @@ class ModulesManager(context: Context) {
                         module = module.id,
                         path = listOf(),
                     ),
-                    drawableResId = module.drawableResId,
+                    image = module.icon,
                     value = Value(module.description),
                 )
             },

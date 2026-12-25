@@ -14,6 +14,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -37,7 +38,7 @@ class GnssModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_gnss_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_satellite_alt
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_satellite_alt.asImage()
 
     override val requiredPermissions = arrayOf(
         Manifest.permission.ACCESS_COARSE_LOCATION,

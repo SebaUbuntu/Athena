@@ -14,6 +14,7 @@ import android.view.Display
 import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -41,7 +42,7 @@ class DisplayModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_display_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_display
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_display.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 
@@ -59,7 +60,8 @@ class DisplayModule(context: Context) : Module {
                             display.displayId,
                         ),
                         navigateTo = identifier / "${display.displayId}",
-                        drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_display,
+                        image = dev.sebaubuntu.athena.core.R.drawable.ic_display
+                            .asImage(),
                         value = Value(display.name),
                     )
                 },

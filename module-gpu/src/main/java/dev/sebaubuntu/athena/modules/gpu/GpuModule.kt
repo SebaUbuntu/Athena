@@ -8,6 +8,7 @@ package dev.sebaubuntu.athena.modules.gpu
 import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -35,7 +36,7 @@ class GpuModule : Module {
 
     override val description = LocalizedString(R.string.section_gpu_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_display_settings
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_display_settings.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 

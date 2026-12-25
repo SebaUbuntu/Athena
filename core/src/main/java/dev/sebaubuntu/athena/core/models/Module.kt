@@ -6,7 +6,6 @@
 package dev.sebaubuntu.athena.core.models
 
 import android.content.Context
-import androidx.annotation.DrawableRes
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -43,8 +42,7 @@ interface Module {
     /**
      * The drawable resource ID of the module.
      */
-    @get:DrawableRes
-    val drawableResId: Int
+    val icon: Image
 
     /**
      * The required permissions of the module.

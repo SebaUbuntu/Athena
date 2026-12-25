@@ -11,6 +11,7 @@ import android.media.AudioManager
 import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -33,7 +34,7 @@ class AudioModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_audio_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_audio
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_audio.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 
@@ -120,7 +121,7 @@ class AudioModule(context: Context) : Module {
                             name = "${it.id}",
                             title = it.getDeviceTypeLocalizedString(),
                             navigateTo = identifier / "${it.id}",
-                            drawableResId = it.getDeviceTypeDrawableResId(),
+                            image = it.getDeviceTypeImage(),
                             value = Value(
                                 "isSink: $isSink, isSource: $isSource",
                                 when {
@@ -386,8 +387,10 @@ class AudioModule(context: Context) : Module {
                 LocalizedString(it)
             } ?: LocalizedString(R.string.audio_device_type_seriously_unknown, type)
 
-        private fun AudioDeviceInfo.getDeviceTypeDrawableResId() = deviceTypeToDrawableRes[
-            type
-        ] ?: dev.sebaubuntu.athena.core.R.drawable.ic_question_mark
+        private fun AudioDeviceInfo.getDeviceTypeImage() = run {
+            deviceTypeToDrawableRes[
+                type
+            ] ?: dev.sebaubuntu.athena.core.R.drawable.ic_question_mark
+        }.asImage()
     }
 }

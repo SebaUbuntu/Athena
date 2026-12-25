@@ -14,6 +14,7 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -43,7 +44,7 @@ class SensorsModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_sensors_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_sensors
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_sensors.asImage()
 
     override val requiredPermissions = buildList {
         //add(Manifest.permission.BODY_SENSORS) TODO
@@ -106,8 +107,8 @@ class SensorsModule(context: Context) : Module {
                             name = "${sensor.uniqueId}",
                             title = LocalizedString(sensor.name),
                             navigateTo = identifier / "${sensor.uniqueId}",
-                            drawableResId = sensor.sensorType?.drawableResId
-                                ?: dev.sebaubuntu.athena.core.R.drawable.ic_sensors,
+                            image = sensor.sensorType?.drawableResId?.asImage()
+                                ?: dev.sebaubuntu.athena.core.R.drawable.ic_sensors.asImage(),
                             value = Value(sensor.stringType),
                         )
                     }

@@ -10,6 +10,7 @@ import android.os.Build
 import androidx.annotation.StringRes
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -37,7 +38,7 @@ class CpuModule : Module {
 
     override val description = LocalizedString(R.string.section_cpu_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 
@@ -77,7 +78,8 @@ class CpuModule : Module {
                                     name = "processors",
                                     title = LocalizedString(R.string.cpu_processors),
                                     navigateTo = identifier / "processors",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -86,7 +88,8 @@ class CpuModule : Module {
                                     name = "cores",
                                     title = LocalizedString(R.string.cpu_cores),
                                     navigateTo = identifier / "cores",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -95,7 +98,8 @@ class CpuModule : Module {
                                     name = "clusters",
                                     title = LocalizedString(R.string.cpu_clusters),
                                     navigateTo = identifier / "clusters",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -104,7 +108,8 @@ class CpuModule : Module {
                                     name = "packages",
                                     title = LocalizedString(R.string.cpu_packages),
                                     navigateTo = identifier / "packages",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -113,7 +118,8 @@ class CpuModule : Module {
                                     name = "uarchs",
                                     title = LocalizedString(R.string.cpu_uarchs),
                                     navigateTo = identifier / "uarchs",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_architecture,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_architecture
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -122,7 +128,8 @@ class CpuModule : Module {
                                     name = "l1i_caches",
                                     title = LocalizedString(R.string.cpu_l1i_caches),
                                     navigateTo = identifier / "l1i_caches",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -131,7 +138,8 @@ class CpuModule : Module {
                                     name = "l1d_caches",
                                     title = LocalizedString(R.string.cpu_l1d_caches),
                                     navigateTo = identifier / "l1d_caches",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -140,7 +148,8 @@ class CpuModule : Module {
                                     name = "l2_caches",
                                     title = LocalizedString(R.string.cpu_l2_caches),
                                     navigateTo = identifier / "l2_caches",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -149,7 +158,8 @@ class CpuModule : Module {
                                     name = "l3_caches",
                                     title = LocalizedString(R.string.cpu_l3_caches),
                                     navigateTo = identifier / "l3_caches",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -158,7 +168,8 @@ class CpuModule : Module {
                                     name = "l4_caches",
                                     title = LocalizedString(R.string.cpu_l4_caches),
                                     navigateTo = identifier / "l4_caches",
-                                    drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                                    image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                                        .asImage(),
                                     value = Value(it.size),
                                 )
                             },
@@ -185,7 +196,8 @@ class CpuModule : Module {
                                 it.clusterId,
                             ),
                             navigateTo = identifier / "${it.clusterId}",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                .asImage(),
                         )
                     },
                 )
@@ -293,7 +305,8 @@ class CpuModule : Module {
                                 core.coreId,
                             ),
                             navigateTo = identifier / "${core.coreId}",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                .asImage(),
                         )
                     },
                 )
@@ -430,7 +443,8 @@ class CpuModule : Module {
                                 index,
                             ),
                             navigateTo = identifier / "$index",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board
+                                .asImage(),
                             value = Value(value.name),
                         )
                     },
@@ -526,7 +540,8 @@ class CpuModule : Module {
                                 it.linuxId,
                             ),
                             navigateTo = identifier / "${it.linuxId}",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
+                                .asImage(),
                         )
                     },
                 )
@@ -681,7 +696,8 @@ class CpuModule : Module {
                                 index,
                             ),
                             navigateTo = identifier / "$index",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_architecture,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_architecture
+                                .asImage(),
                             value = Value(uarchInfo.uarch),
                         )
                     },
@@ -773,7 +789,8 @@ class CpuModule : Module {
                             index,
                         ),
                         navigateTo = identifier / "$index",
-                        drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt,
+                        image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
+                            .asImage(),
                     )
                 },
             )
