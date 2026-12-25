@@ -10,6 +10,7 @@ import android.media.MediaDrm
 import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -31,7 +32,7 @@ class DrmModule : Module {
 
     override val description = LocalizedString(R.string.section_drm_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 
@@ -58,7 +59,8 @@ class DrmModule : Module {
                             name = "$uuid",
                             title = LocalizedString(name),
                             navigateTo = identifier / "$uuid",
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv
+                                .asImage(),
                             value = Value("$uuid"),
                         )
                     }

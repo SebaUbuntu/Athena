@@ -14,6 +14,7 @@ import dev.sebaubuntu.athena.core.ext.getIntOrNull
 import dev.sebaubuntu.athena.core.ext.getStringOrDefault
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -36,7 +37,7 @@ class HealthModule(private val context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_health_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_battery_profile
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_battery_profile.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 

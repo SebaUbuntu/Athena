@@ -11,6 +11,7 @@ import android.media.MediaCodecList
 import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -31,7 +32,7 @@ class MediaModule : Module {
 
     override val description = LocalizedString(R.string.section_media_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 
@@ -45,7 +46,8 @@ class MediaModule : Module {
                         name = mediaCodecInfo.name,
                         title = LocalizedString(mediaCodecInfo.name),
                         navigateTo = identifier / mediaCodecInfo.name,
-                        drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings,
+                        image = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings
+                            .asImage(),
                         value = Value(mediaCodecInfo.supportedTypes),
                     )
                 },

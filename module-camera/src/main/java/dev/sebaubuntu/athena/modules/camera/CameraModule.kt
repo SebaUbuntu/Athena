@@ -13,6 +13,7 @@ import android.hardware.camera2.CameraMetadata
 import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -40,7 +41,7 @@ class CameraModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_camera_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_camera
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_camera.asImage()
 
     override val requiredPermissions = arrayOf(
         Manifest.permission.CAMERA,
@@ -67,7 +68,8 @@ class CameraModule(context: Context) : Module {
                                 cameraId,
                             ),
                             navigateTo = identifier / cameraId,
-                            drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_camera,
+                            image = dev.sebaubuntu.athena.core.R.drawable.ic_camera
+                                .asImage(),
                             value = cameraFacing?.let {
                                 Value(
                                     value = it,

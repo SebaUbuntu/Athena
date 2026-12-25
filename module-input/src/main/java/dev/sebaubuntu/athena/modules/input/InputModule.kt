@@ -16,6 +16,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.view.InputDeviceCompat
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -44,7 +45,7 @@ class InputModule(context: Context) : Module {
 
     override val description = LocalizedString(R.string.section_input_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_trackpad_input
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_trackpad_input.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 

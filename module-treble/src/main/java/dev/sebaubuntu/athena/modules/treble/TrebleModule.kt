@@ -8,6 +8,7 @@ package dev.sebaubuntu.athena.modules.treble
 import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
+import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
 import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
@@ -32,7 +33,7 @@ class TrebleModule : Module {
 
     override val description = LocalizedString(R.string.section_treble_description)
 
-    override val drawableResId = dev.sebaubuntu.athena.core.R.drawable.ic_construction
+    override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_construction.asImage()
 
     override val requiredPermissions = arrayOf<String>()
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialogDefaults
@@ -42,6 +43,7 @@ import dev.sebaubuntu.athena.core.models.Screen
 import dev.sebaubuntu.athena.ext.getDisplayValue
 import dev.sebaubuntu.athena.ext.getString
 import dev.sebaubuntu.athena.ui.composables.FlowResultComposable
+import dev.sebaubuntu.athena.ui.composables.Icon
 import dev.sebaubuntu.athena.ui.composables.PermissionsGatedComposable
 import dev.sebaubuntu.athena.viewmodels.ResourceViewModel
 
@@ -162,11 +164,12 @@ private fun ItemElementListItem(
                 )
             }
         },
-        leadingContent = element.drawableResId?.let { drawableResId ->
+        leadingContent = element.image?.let { image ->
             {
                 Icon(
-                    painter = painterResource(drawableResId),
+                    image = image,
                     contentDescription = element.title.getString(),
+                    modifier = Modifier.size(24.dp),
                 )
             }
         },
