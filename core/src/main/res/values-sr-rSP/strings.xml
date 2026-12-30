@@ -13,4 +13,18 @@
     <string name="list_no_elements">Ништа</string>
     <!-- Generic strings -->
     <string name="general">Опште</string>
+    <!-- Permission strings -->
+    <string name="permission_ACCESS_COARSE_LOCATION">Access coarse location</string>
+    <string name="permission_ACCESS_WIFI_STATE">Access Wi-Fi state</string>
+    <string name="permission_BLUETOOTH">Bluetooth</string>
+    <string name="permission_BLUETOOTH_ADMIN">Bluetooth administrator</string>
+    <string name="permission_BLUETOOTH_CONNECT">Connect to other Bluetooth devices</string>
+    <string name="permission_CAMERA">Camera</string>
+    <string name="permission_HIGH_SAMPLING_RATE_SENSORS">High sampling rate sensors</string>
+    <string name="permission_INTERNET">Internet</string>
+    <string name="permission_NFC">NFC</string>
+    <string name="permission_READ_PHONE_STATE">Read phone state</string>
+    <string name="permission_USE_BIOMETRIC">Use biometric</string>
+    <string name="permission_USE_FINGERPRINT">Use fingerprint</string>
+    <string name="permission_UWB_RANGING">UWB ranging</string>
 </resources>
