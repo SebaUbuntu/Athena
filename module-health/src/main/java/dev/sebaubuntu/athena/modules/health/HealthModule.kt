@@ -176,10 +176,10 @@ class HealthModule(private val context: Context) : Module {
                 ),
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }
 
-        else -> flowOf(Result.Error(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     companion object {

@@ -69,8 +69,8 @@ class ModulesManager(context: Context) {
         identifier: Resource.Identifier,
     ) = identifier.module?.let {
         nameToModule[identifier.module]?.let {
-            Result.Success<_, Error>(it.requiredPermissions)
-        } ?: Result.Error(Error.NOT_FOUND)
+            Result.Success(it.requiredPermissions)
+        } ?: Result.Failure(Error.NOT_FOUND)
     } ?: Result.Success(arrayOf())
 
     /**
@@ -80,6 +80,6 @@ class ModulesManager(context: Context) {
     fun resolve(
         identifier: Resource.Identifier,
     ): Flow<Result<Resource, Error>> = identifier.module?.let { module ->
-        nameToModule[module]?.resolve(identifier) ?: flowOf(Result.Error(Error.NOT_FOUND))
+        nameToModule[module]?.resolve(identifier) ?: flowOf(Result.Failure(Error.NOT_FOUND))
     } ?: flowOf(Result.Success(rootScreen))
 }

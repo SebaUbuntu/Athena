@@ -76,7 +76,7 @@ class DrmModule : Module {
                 },
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
         else -> when (identifier.path.getOrNull(1)) {
@@ -217,11 +217,11 @@ class DrmModule : Module {
                 }
 
                 screen?.let {
-                    Result.Success<Resource, Error>(it)
-                } ?: Result.Error(Error.NOT_FOUND)
+                    Result.Success(it)
+                } ?: Result.Failure(Error.NOT_FOUND)
             }.asFlow()
 
-            else -> flowOf(Result.Error(Error.NOT_FOUND))
+            else -> flowOf(Result.Failure(Error.NOT_FOUND))
         }
     }
 

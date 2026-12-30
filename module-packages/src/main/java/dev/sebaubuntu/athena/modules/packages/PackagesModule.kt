@@ -83,7 +83,7 @@ class PackagesModule(context: Context) : Module {
                 ),
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
         "apps" -> when (identifier.path.getOrNull(1)) {
@@ -104,7 +104,7 @@ class PackagesModule(context: Context) : Module {
                     }
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
             else -> when (identifier.path.getOrNull(2)) {
@@ -124,11 +124,11 @@ class PackagesModule(context: Context) : Module {
                     )
 
                     screen?.let {
-                        Result.Success<Resource, Error>(it)
-                    } ?: Result.Error(Error.NOT_FOUND)
+                        Result.Success(it)
+                    } ?: Result.Failure(Error.NOT_FOUND)
                 }.asFlow()
 
-                else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
 
@@ -142,10 +142,10 @@ class PackagesModule(context: Context) : Module {
                         .map { featureInfo -> featureInfo.getElement() },
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
-            else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+            else -> flowOf(Result.Failure(Error.NOT_FOUND))
         }
 
         "modules" -> when (identifier.path.getOrNull(1)) {
@@ -170,7 +170,7 @@ class PackagesModule(context: Context) : Module {
                     }
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
             else -> when (identifier.path.getOrNull(2)) {
@@ -195,15 +195,15 @@ class PackagesModule(context: Context) : Module {
                     )
 
                     screen?.let {
-                        Result.Success<Resource, Error>(it)
-                    } ?: Result.Error(Error.NOT_FOUND)
+                        Result.Success(it)
+                    } ?: Result.Failure(Error.NOT_FOUND)
                 }.asFlow()
 
-                else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
 
-        else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     private fun PackageInfo.getElement(

@@ -212,7 +212,7 @@ private fun ExportDataCard(
                     }
                 }
 
-                is Result.Error -> {
+                is Result.Failure -> {
                     snackbarHostState.showSnackbar(
                         message = context.getString(
                             R.string.export_data_error,

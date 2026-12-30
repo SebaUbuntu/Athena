@@ -108,10 +108,10 @@ class BluetoothModule(private val context: Context) : Module {
                     ),
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
-            else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+            else -> flowOf(Result.Failure(Error.NOT_FOUND))
         }
-    } ?: flowOf(Result.Error<Resource, Error>(Error.NOT_IMPLEMENTED))
+    } ?: flowOf(Result.Failure(Error.NOT_IMPLEMENTED))
 }

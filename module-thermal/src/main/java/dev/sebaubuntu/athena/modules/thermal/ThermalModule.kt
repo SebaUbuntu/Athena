@@ -41,7 +41,7 @@ class ThermalModule(context: Context) : Module {
     override val requiredPermissions = arrayOf<String>()
 
     override fun resolve(identifier: Resource.Identifier) = when (identifier.path.firstOrNull()) {
-        null -> channelFlow {
+        null -> channelFlow<Result<Resource, Error>> {
             var thermalStatus: Int? = null
 
             val updateData = {
@@ -76,7 +76,7 @@ class ThermalModule(context: Context) : Module {
                 )
 
                 trySend(
-                    Result.Success<Resource, Error>(screen)
+                    Result.Success(screen)
                 )
             }
 
@@ -90,7 +90,7 @@ class ThermalModule(context: Context) : Module {
             }
         }
 
-        else -> flowOf(Result.Error(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)

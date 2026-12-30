@@ -68,8 +68,8 @@ class SettingsViewModel(
                     writer.write(jsonData)
                 }
 
-                Result.Success<Uri, Error>(uri)
-            } ?: Result.Error(Error.IO)
+                Result.Success(uri)
+            } ?: Result.Failure(Error.IO)
         }
 
         _exportDataStatus.emit(ExportDataStatus.Done(result))

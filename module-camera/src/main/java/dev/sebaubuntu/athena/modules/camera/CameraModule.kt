@@ -80,7 +80,7 @@ class CameraModule(context: Context) : Module {
                     },
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }
 
             else -> when (identifier.path.getOrNull(1)) {
@@ -96,18 +96,18 @@ class CameraModule(context: Context) : Module {
                                         cameraId = cameraId,
                                     )
 
-                                    Result.Success<Resource, Error>(screen)
+                                    Result.Success(screen)
                                 }
 
-                                false -> Result.Error(Error.NOT_FOUND)
+                                false -> Result.Failure(Error.NOT_FOUND)
                             }
                         }
                 }
 
-                else -> flowOf(Result.Error(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
-    } ?: flowOf(Result.Error(Error.NOT_IMPLEMENTED))
+    } ?: flowOf(Result.Failure(Error.NOT_IMPLEMENTED))
 
     private fun CameraManager.getCameraScreen(
         identifier: Resource.Identifier,

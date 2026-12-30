@@ -100,7 +100,7 @@ class AudioModule(context: Context) : Module {
                 ),
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
         "devices" -> when (identifier.path.getOrNull(1)) {
@@ -135,7 +135,7 @@ class AudioModule(context: Context) : Module {
                     }
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
             else -> when (identifier.path.getOrNull(2)) {
@@ -245,15 +245,15 @@ class AudioModule(context: Context) : Module {
                     }
 
                     screen?.let {
-                        Result.Success<Resource, Error>(it)
-                    } ?: Result.Error(Error.NOT_FOUND)
+                        Result.Success(it)
+                    } ?: Result.Failure(Error.NOT_FOUND)
                 }.asFlow()
 
-                else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
 
-        else -> flowOf(Result.Error<Resource, Error>(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     companion object {

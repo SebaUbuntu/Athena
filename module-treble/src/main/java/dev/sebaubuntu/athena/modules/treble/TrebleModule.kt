@@ -71,7 +71,7 @@ class TrebleModule : Module {
                 ),
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
         "interfaces" -> when (identifier.path.getOrNull(1)) {
@@ -96,7 +96,7 @@ class TrebleModule : Module {
                         },
                     )
 
-                    Result.Success<Resource, Error>(screen)
+                    Result.Success(screen)
                 }
 
             else -> when (identifier.path.getOrNull(2)) {
@@ -113,16 +113,16 @@ class TrebleModule : Module {
                                     identifier = identifier,
                                 )
 
-                                Result.Success<Resource, Error>(screen)
-                            } ?: Result.Error(Error.NOT_FOUND)
+                                Result.Success(screen)
+                            } ?: Result.Failure(Error.NOT_FOUND)
                         }
                 }
 
-                else -> flowOf(Result.Error(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
 
-        else -> flowOf(Result.Error(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     private fun TrebleInterface.getScreen(

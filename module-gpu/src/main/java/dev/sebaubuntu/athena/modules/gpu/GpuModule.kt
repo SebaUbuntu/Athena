@@ -63,10 +63,10 @@ class GpuModule : Module {
                 },
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
-        else -> flowOf(Result.Error(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     private fun VkPhysicalDevice.getCard(index: Int) = Element.Card(

@@ -93,12 +93,12 @@ class WifiModule(context: Context) : Module {
                     ),
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }.asFlow()
 
-            else -> flowOf(Result.Error(Error.NOT_FOUND))
+            else -> flowOf(Result.Failure(Error.NOT_FOUND))
         }
-    } ?: flowOf(Result.Error(Error.NOT_IMPLEMENTED))
+    } ?: flowOf(Result.Failure(Error.NOT_IMPLEMENTED))
 
     private data class WifiStandard(
         val value: Int,

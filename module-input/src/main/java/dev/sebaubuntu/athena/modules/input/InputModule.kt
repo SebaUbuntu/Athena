@@ -88,7 +88,7 @@ class InputModule(context: Context) : Module {
                 ),
             )
 
-            Result.Success<Resource, Error>(screen)
+            Result.Success(screen)
         }.asFlow()
 
         "devices" -> when (identifier.path.getOrNull(1)) {
@@ -109,7 +109,7 @@ class InputModule(context: Context) : Module {
                     },
                 )
 
-                Result.Success<Resource, Error>(screen)
+                Result.Success(screen)
             }
 
             else -> when (identifier.path.getOrNull(2)) {
@@ -120,16 +120,16 @@ class InputModule(context: Context) : Module {
                         )
 
                         screen?.let {
-                            Result.Success<Resource, Error>(it)
-                        } ?: Result.Error(Error.NOT_FOUND)
+                            Result.Success(it)
+                        } ?: Result.Failure(Error.NOT_FOUND)
                     }
-                } ?: flowOf(Result.Error(Error.NOT_FOUND))
+                } ?: flowOf(Result.Failure(Error.NOT_FOUND))
 
-                else -> flowOf(Result.Error(Error.NOT_FOUND))
+                else -> flowOf(Result.Failure(Error.NOT_FOUND))
             }
         }
 
-        else -> flowOf(Result.Error(Error.NOT_FOUND))
+        else -> flowOf(Result.Failure(Error.NOT_FOUND))
     }
 
     private fun InputDevice.getScreen(

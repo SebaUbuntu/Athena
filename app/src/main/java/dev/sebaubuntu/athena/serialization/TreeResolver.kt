@@ -95,7 +95,7 @@ class TreeResolver(
     ) {
         is Result.Success -> result.data.serialize()
 
-        is Result.Error -> dataMutex.withLock {
+        is Result.Failure -> dataMutex.withLock {
             errors.put(this, result.error)
             null
         }
