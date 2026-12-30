@@ -216,11 +216,6 @@ sealed class Value<T>(val value: T) {
     override fun toString() = value.toString()
 
     companion object {
-        operator fun invoke(
-            value: Int,
-            valueToStringResId: Map<Int, Int>,
-        ) = Bitmask(value, valueToStringResId)
-
         operator fun invoke(value: kotlin.Boolean) = Boolean(value)
 
         operator fun invoke(value: Date) = DateValue(value)
