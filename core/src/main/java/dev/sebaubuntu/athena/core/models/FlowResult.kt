@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.mapLatest
-import kotlin.experimental.ExperimentalTypeInference
 
 /**
  * A data holder used for flows.
@@ -66,7 +65,7 @@ sealed interface FlowResult<out T, out E> {
          *
          * @see Flow.mapLatest
          */
-        @OptIn(ExperimentalCoroutinesApi::class, ExperimentalTypeInference::class)
+        @OptIn(ExperimentalCoroutinesApi::class)
         fun <T, E, R> Flow<FlowResult<T, E>>.mapLatestFlowResult(
             transform: suspend (value: T) -> FlowResult<R, E>
         ) = mapLatest {
@@ -84,7 +83,6 @@ sealed interface FlowResult<out T, out E> {
          *
          * @see Flow.mapLatest
          */
-        @OptIn(ExperimentalTypeInference::class)
         fun <T, E, R> Flow<FlowResult<T, E>>.mapLatestData(
             transform: suspend (value: T) -> R
         ) = mapLatestFlowResult { Success(transform(it)) }
@@ -93,7 +91,6 @@ sealed interface FlowResult<out T, out E> {
          * Fold the data of a flow of [FlowResult] to [R].
          * When the original flow emits a [Loading] value, the new flow will emit nothing.
          */
-        @OptIn(ExperimentalTypeInference::class)
         fun <T, E, R> Flow<FlowResult<T, E>>.foldLatest(
             onSuccess: suspend (value: T) -> R,
             onError: suspend (error: E, throwable: Throwable?) -> R,
@@ -114,9 +111,9 @@ sealed interface FlowResult<out T, out E> {
          * Fold the data of a flow of [FlowResult] to a flow of [R].
          * When the original flow emits a [Loading] value, the new flow will emit nothing.
          */
-        @OptIn(ExperimentalCoroutinesApi::class, ExperimentalTypeInference::class)
+        @OptIn(ExperimentalCoroutinesApi::class)
         fun <T, E, R> Flow<FlowResult<T, E>>.flatMapLatestData(
-            @BuilderInference onSuccess: suspend (value: T) -> Flow<FlowResult<R, E>>,
+            onSuccess: suspend (value: T) -> Flow<FlowResult<R, E>>,
         ) = foldLatest(
             onSuccess = { onSuccess(it) },
             onError = { error, throwable -> flowOf(Failure(error, throwable)) },
