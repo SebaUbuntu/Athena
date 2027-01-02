@@ -296,10 +296,8 @@ class AudioModule(context: Context) : Module {
             AudioDeviceInfo.TYPE_TELEPHONY to R.string.audio_device_type_telephony,
             AudioDeviceInfo.TYPE_AUX_LINE to R.string.audio_device_type_aux_line,
             AudioDeviceInfo.TYPE_IP to R.string.audio_device_type_ip,
+            AudioDeviceInfo.TYPE_BUS to R.string.audio_device_type_bus,
         ).apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                this[AudioDeviceInfo.TYPE_BUS] = R.string.audio_device_type_bus
-            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 this[AudioDeviceInfo.TYPE_USB_HEADSET] = R.string.audio_device_type_usb_headset
             }
@@ -346,10 +344,8 @@ class AudioModule(context: Context) : Module {
             AudioDeviceInfo.TYPE_TELEPHONY to dev.sebaubuntu.athena.core.R.drawable.ic_phone_in_talk,
             AudioDeviceInfo.TYPE_AUX_LINE to dev.sebaubuntu.athena.core.R.drawable.ic_cable,
             AudioDeviceInfo.TYPE_IP to dev.sebaubuntu.athena.core.R.drawable.ic_globe,
+            AudioDeviceInfo.TYPE_BUS to dev.sebaubuntu.athena.core.R.drawable.ic_cable,
         ).apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                this[AudioDeviceInfo.TYPE_BUS] = dev.sebaubuntu.athena.core.R.drawable.ic_cable
-            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 this[AudioDeviceInfo.TYPE_USB_HEADSET] =
                     dev.sebaubuntu.athena.core.R.drawable.ic_usb

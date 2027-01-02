@@ -285,23 +285,19 @@ class DisplayModule(context: Context) : Module {
                             } else {
                                 null
                             },
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Element.Item(
-                                    name = "supported_hdr_types",
-                                    title = LocalizedString(R.string.display_mode_supported_hdr_types),
-                                    value = Value(
-                                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                                            it.supportedHdrTypes.toTypedArray()
-                                        } else {
-                                            @Suppress("DEPRECATION")
-                                            hdrCapabilities?.supportedHdrTypes?.toTypedArray()
-                                        } ?: arrayOf(),
-                                        hdrTypeToStringResId,
-                                    ),
-                                )
-                            } else {
-                                null
-                            },
+                            Element.Item(
+                                name = "supported_hdr_types",
+                                title = LocalizedString(R.string.display_mode_supported_hdr_types),
+                                value = Value(
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                                        it.supportedHdrTypes.toTypedArray()
+                                    } else {
+                                        @Suppress("DEPRECATION")
+                                        hdrCapabilities?.supportedHdrTypes?.toTypedArray()
+                                    } ?: arrayOf(),
+                                    hdrTypeToStringResId,
+                                ),
+                            ),
                         ),
                     )
                 }.toTypedArray()
@@ -318,7 +314,6 @@ class DisplayModule(context: Context) : Module {
             DeviceProductInfo.CONNECTION_TO_SINK_TRANSITIVE to R.string.display_connection_to_sink_transitive,
         )
 
-        @RequiresApi(Build.VERSION_CODES.N)
         private val hdrTypeToStringResId = mutableMapOf(
             Display.HdrCapabilities.HDR_TYPE_DOLBY_VISION to R.string.display_hdr_type_dolby_vision,
             Display.HdrCapabilities.HDR_TYPE_HDR10 to R.string.display_hdr_type_hdr10,

@@ -189,16 +189,13 @@ enum class SensorType(
             25 to PICK_UP_GESTURE, // Sensor.TYPE_PICK_UP_GESTURE
             26 to WRIST_TILT_GESTURE, // Sensor.TYPE_WRIST_TILT_GESTURE
             27 to DEVICE_ORIENTATION, // Sensor.TYPE_DEVICE_ORIENTATION
+            Sensor.TYPE_POSE_6DOF to POSE_6DOF,
+            Sensor.TYPE_STATIONARY_DETECT to STATIONARY_DETECT,
+            Sensor.TYPE_MOTION_DETECT to MOTION_DETECT,
+            Sensor.TYPE_HEART_BEAT to HEART_BEAT,
+            32 to DYNAMIC_SENSOR_META, // Sensor.TYPE_DYNAMIC_SENSOR_META
+            33 to ADDITIONAL_INFO, // Sensor.TYPE_ADDITIONAL_INFO
         ).apply {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                put(Sensor.TYPE_POSE_6DOF, POSE_6DOF)
-                put(Sensor.TYPE_STATIONARY_DETECT, STATIONARY_DETECT)
-                put(Sensor.TYPE_MOTION_DETECT, MOTION_DETECT)
-                put(Sensor.TYPE_HEART_BEAT, HEART_BEAT)
-                put(32, DYNAMIC_SENSOR_META) // Sensor.TYPE_DYNAMIC_SENSOR_META
-                put(33, ADDITIONAL_INFO) // Sensor.TYPE_ADDITIONAL_INFO
-            }
-
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 put(Sensor.TYPE_LOW_LATENCY_OFFBODY_DETECT, LOW_LATENCY_OFFBODY_DETECT)
                 put(Sensor.TYPE_ACCELEROMETER_UNCALIBRATED, ACCELEROMETER_UNCALIBRATED)

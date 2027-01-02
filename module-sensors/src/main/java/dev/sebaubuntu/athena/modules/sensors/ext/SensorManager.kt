@@ -7,8 +7,6 @@ package dev.sebaubuntu.athena.modules.sensors.ext
 
 import android.hardware.Sensor
 import android.hardware.SensorManager
-import android.os.Build
-import androidx.annotation.RequiresApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.channelFlow
@@ -19,7 +17,6 @@ import kotlinx.coroutines.launch
 /**
  * @see SensorManager.getDynamicSensorList
  */
-@RequiresApi(Build.VERSION_CODES.N)
 fun SensorManager.dynamicSensorsFlow() = callbackFlow {
     val onDynamicSensorUpdated = {
         trySend(getDynamicSensorList(Sensor.TYPE_ALL))
@@ -52,19 +49,15 @@ fun SensorManager.sensorsFlow() = channelFlow {
     val onSensorUpdated = {
         val sensors = buildList<Sensor> {
             addAll(getSensorList(Sensor.TYPE_ALL))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                addAll(getDynamicSensorList(Sensor.TYPE_ALL))
-            }
+            addAll(getDynamicSensorList(Sensor.TYPE_ALL))
         }
 
         trySend(sensors)
     }
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        launch {
-            dynamicSensorsFlow().collectLatest {
-                onSensorUpdated()
-            }
+    launch {
+        dynamicSensorsFlow().collectLatest {
+            onSensorUpdated()
         }
     }
 

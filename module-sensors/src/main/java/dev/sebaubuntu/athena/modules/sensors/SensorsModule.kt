@@ -70,15 +70,11 @@ class SensorsModule(context: Context) : Module {
                                 title = LocalizedString(R.string.sensors),
                                 navigateTo = identifier / "sensors",
                             ),
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Element.Item(
-                                    name = "is_dynamic_sensor_discovery_supported",
-                                    title = LocalizedString(R.string.sensors_is_dynamic_sensor_discovery_supported),
-                                    value = Value(sensorManager.isDynamicSensorDiscoverySupported),
-                                )
-                            } else {
-                                null
-                            }
+                            Element.Item(
+                                name = "is_dynamic_sensor_discovery_supported",
+                                title = LocalizedString(R.string.sensors_is_dynamic_sensor_discovery_supported),
+                                value = Value(sensorManager.isDynamicSensorDiscoverySupported),
+                            ),
                         )
                     )
                 ),
@@ -94,11 +90,7 @@ class SensorsModule(context: Context) : Module {
                     title = LocalizedString(R.string.sensors),
                     elements = sensors.sortedWith(
                         compareBy(
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Sensor::getId
-                            } else {
-                                { 0 }
-                            },
+                            Sensor::getId,
                             Sensor::getType,
                             Sensor::getName,
                         )
@@ -152,16 +144,12 @@ class SensorsModule(context: Context) : Module {
                         title = LocalizedString(R.string.sensor_name),
                         value = Value(name),
                     ),
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        id.takeIf { it > 0 }?.let {
-                            Element.Item(
-                                name = "id",
-                                title = LocalizedString(R.string.sensor_id),
-                                value = Value(it),
-                            )
-                        }
-                    } else {
-                        null
+                    id.takeIf { it > 0 }?.let {
+                        Element.Item(
+                            name = "id",
+                            title = LocalizedString(R.string.sensor_id),
+                            value = Value(it),
+                        )
                     },
                     Element.Item(
                         name = "string_type",
@@ -186,15 +174,11 @@ class SensorsModule(context: Context) : Module {
                         title = LocalizedString(R.string.sensor_version),
                         value = Value(version),
                     ),
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        Element.Item(
-                            name = "is_dynamic_sensor",
-                            title = LocalizedString(R.string.sensor_is_dynamic_sensor),
-                            value = Value(isDynamicSensor),
-                        )
-                    } else {
-                        null
-                    },
+                    Element.Item(
+                        name = "is_dynamic_sensor",
+                        title = LocalizedString(R.string.sensor_is_dynamic_sensor),
+                        value = Value(isDynamicSensor),
+                    ),
                     Element.Item(
                         name = "is_wake_up_sensor",
                         title = LocalizedString(R.string.sensor_is_wakeup_sensor),
@@ -243,15 +227,11 @@ class SensorsModule(context: Context) : Module {
                         title = LocalizedString(R.string.sensor_resolution),
                         value = Value(resolution),
                     ),
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                        Element.Item(
-                            name = "is_additional_info_supported",
-                            title = LocalizedString(R.string.sensor_is_additional_info_supported),
-                            value = Value(isAdditionalInfoSupported),
-                        )
-                    } else {
-                        null
-                    },
+                    Element.Item(
+                        name = "is_additional_info_supported",
+                        title = LocalizedString(R.string.sensor_is_additional_info_supported),
+                        value = Value(isAdditionalInfoSupported),
+                    ),
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         Element.Item(
                             name = "highest_direct_report_rate_level",

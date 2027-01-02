@@ -479,18 +479,14 @@ class PackagesModule(context: Context) : Module {
                                 title = LocalizedString(R.string.packages_application_info_data_dir),
                                 value = Value(dataDir),
                             ),
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                deviceProtectedDataDir?.let { deviceProtectedDataDir ->
-                                    Element.Item(
-                                        name = "device_protected_data_dir",
-                                        title = LocalizedString(
-                                            R.string.packages_application_info_device_protected_data_dir
-                                        ),
-                                        value = Value(deviceProtectedDataDir),
-                                    )
-                                }
-                            } else {
-                                null
+                            deviceProtectedDataDir?.let { deviceProtectedDataDir ->
+                                Element.Item(
+                                    name = "device_protected_data_dir",
+                                    title = LocalizedString(
+                                        R.string.packages_application_info_device_protected_data_dir
+                                    ),
+                                    value = Value(deviceProtectedDataDir),
+                                )
                             },
                             nativeLibraryDir?.let { nativeLibraryDir ->
                                 Element.Item(
@@ -504,15 +500,11 @@ class PackagesModule(context: Context) : Module {
                                 title = LocalizedString(R.string.packages_application_info_uid),
                                 value = Value(uid),
                             ),
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Element.Item(
-                                    name = "min_sdk_version",
-                                    title = LocalizedString(R.string.packages_application_info_min_sdk_version),
-                                    value = Value(minSdkVersion),
-                                )
-                            } else {
-                                null
-                            },
+                            Element.Item(
+                                name = "min_sdk_version",
+                                title = LocalizedString(R.string.packages_application_info_min_sdk_version),
+                                value = Value(minSdkVersion),
+                            ),
                             Element.Item(
                                 name = "target_sdk_version",
                                 title = LocalizedString(R.string.packages_application_info_target_sdk_version),
@@ -617,13 +609,9 @@ class PackagesModule(context: Context) : Module {
                 else -> Value(reqGlEsVersion)
             }
 
-            else -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                version.takeIf {
-                    it != FeatureInfo.GL_ES_VERSION_UNDEFINED
-                }?.let(Value.Companion::invoke)
-            } else {
-                null
-            }
+            else -> version.takeIf {
+                it != FeatureInfo.GL_ES_VERSION_UNDEFINED
+            }?.let(Value.Companion::invoke)
         },
     )
 

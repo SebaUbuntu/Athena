@@ -323,7 +323,6 @@ class GnssModule(context: Context) : Module {
             GnssCapabilities.CAPABILITY_UNKNOWN to R.string.gnss_capability_unknown,
         )
 
-        @RequiresApi(Build.VERSION_CODES.N)
         private val constellationTypeToStringResId = mutableMapOf(
             GnssStatus.CONSTELLATION_UNKNOWN to R.string.gnss_constellation_unknown,
             GnssStatus.CONSTELLATION_GPS to R.string.gnss_constellation_gps,

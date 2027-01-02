@@ -111,29 +111,21 @@ class UserModule(context: Context) : Module {
                             } else {
                                 null
                             },
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Element.Item(
-                                    name = "is_user_unlocked",
-                                    title = LocalizedString(R.string.is_user_unlocked),
-                                    value = Value(userManager.isUserUnlocked),
-                                )
-                            } else {
-                                null
-                            },
+                            Element.Item(
+                                name = "is_user_unlocked",
+                                title = LocalizedString(R.string.is_user_unlocked),
+                                value = Value(userManager.isUserUnlocked),
+                            ),
                             Element.Item(
                                 name = "user_serial_number",
                                 title = LocalizedString(R.string.user_serial_number),
                                 value = Value(userManager.getSerialNumberForUser(userHandle)),
                             ),
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                Element.Item(
-                                    name = "quiet_mode_enabled",
-                                    title = LocalizedString(R.string.quiet_mode_enabled),
-                                    value = Value(userManager.isQuietModeEnabled(userHandle)),
-                                )
-                            } else {
-                                null
-                            },
+                            Element.Item(
+                                name = "quiet_mode_enabled",
+                                title = LocalizedString(R.string.quiet_mode_enabled),
+                                value = Value(userManager.isQuietModeEnabled(userHandle)),
+                            ),
                             Element.Item(
                                 name = "user_creation_time",
                                 title = LocalizedString(R.string.user_creation_time),
