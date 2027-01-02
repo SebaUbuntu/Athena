@@ -13,7 +13,7 @@ jobs:
         submodules: 'recursive'
 
     - name: Setup JDK 17
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         distribution: 'zulu'
         java-version: 17
@@ -23,9 +23,19 @@ jobs:
       uses: lukka/get-cmake@latest
 
     - name: Build with Gradle
-      run: ./gradlew assembleDebug
+      run: ./gradlew app:assembleDebug tv:assembleDebug wear:assembleDebug
 
     - uses: actions/upload-artifact@v4
       with:
         name: app-debug.apk
         path: app/build/outputs/apk/debug/app-debug.apk
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: tv-debug.apk
+        path: tv/build/outputs/apk/debug/tv-debug.apk
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: wear-debug.apk
+        path: wear/build/outputs/apk/debug/wear-debug.apk

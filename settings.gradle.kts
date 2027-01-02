@@ -31,6 +31,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Athena"
 include(":app")
+include(":common")
 include(":core")
 include(":module-audio")
 include(":module-biometrics")
@@ -60,3 +61,5 @@ include(":module-treble")
 include(":module-user")
 include(":module-uwb")
 include(":module-wifi")
+include(":tv")
+include(":wear")

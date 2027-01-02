@@ -36,16 +36,16 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import dev.sebaubuntu.athena.R
+import dev.sebaubuntu.athena.common.R
+import dev.sebaubuntu.athena.common.ext.getDisplayValue
+import dev.sebaubuntu.athena.common.ext.getString
+import dev.sebaubuntu.athena.common.viewmodels.ResourceViewModel
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Screen
-import dev.sebaubuntu.athena.ext.getDisplayValue
-import dev.sebaubuntu.athena.ext.getString
 import dev.sebaubuntu.athena.ui.composables.FlowResultComposable
 import dev.sebaubuntu.athena.ui.composables.Icon
 import dev.sebaubuntu.athena.ui.composables.PermissionsGatedComposable
-import dev.sebaubuntu.athena.viewmodels.ResourceViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
