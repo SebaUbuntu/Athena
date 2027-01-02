@@ -319,11 +319,13 @@ class PackagesModule(context: Context) : Module {
                             } else {
                                 null
                             },
-                            Element.Item(
-                                name = "task_affinity",
-                                title = LocalizedString(R.string.packages_application_info_task_affinity),
-                                value = Value(taskAffinity),
-                            ),
+                            taskAffinity?.let { taskAffinity ->
+                                Element.Item(
+                                    name = "task_affinity",
+                                    title = LocalizedString(R.string.packages_application_info_task_affinity),
+                                    value = Value(taskAffinity),
+                                )
+                            },
                             permission?.let { permission ->
                                 Element.Item(
                                     name = "permission",
