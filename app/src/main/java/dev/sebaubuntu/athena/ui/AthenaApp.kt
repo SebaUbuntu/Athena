@@ -22,8 +22,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import dev.sebaubuntu.athena.R
-import dev.sebaubuntu.athena.models.NavDestination
+import dev.sebaubuntu.athena.common.R
+import dev.sebaubuntu.athena.common.models.NavDestination
+import dev.sebaubuntu.athena.common.ui.LocalNavigationBackStack
 import dev.sebaubuntu.athena.ui.navigation.AthenaNavDisplay
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -17,8 +17,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import dev.sebaubuntu.athena.models.Theme
-import dev.sebaubuntu.athena.viewmodels.ThemeViewModel
+import dev.sebaubuntu.athena.common.models.Theme
+import dev.sebaubuntu.athena.common.viewmodels.ThemeViewModel
 
 /**
  * App theme.

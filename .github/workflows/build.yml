@@ -23,9 +23,12 @@ jobs:
       uses: lukka/get-cmake@latest
 
     - name: Build with Gradle
-      run: ./gradlew assembleDebug
+      run: ./gradlew app:assembleDebug tv:assembleDebug wear:assembleDebug
 
     - uses: actions/upload-artifact@v4
       with:
         name: app-debug.apk
-        path: app/build/outputs/apk/debug/app-debug.apk
+        path: |
+          app/build/outputs/apk/debug/app-debug.apk
+          tv/build/outputs/apk/debug/tv-debug.apk
+          wear/build/outputs/apk/debug/wear-debug.apk

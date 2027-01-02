@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import dev.sebaubuntu.athena.models.NavDestination
-import dev.sebaubuntu.athena.ui.LocalNavigationBackStack
+import dev.sebaubuntu.athena.common.models.NavDestination
+import dev.sebaubuntu.athena.common.ui.LocalNavigationBackStack
 import dev.sebaubuntu.athena.ui.screens.ResourceScreen
 import dev.sebaubuntu.athena.ui.screens.SettingsScreen
 

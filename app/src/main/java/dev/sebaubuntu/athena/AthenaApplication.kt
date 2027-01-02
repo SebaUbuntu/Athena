@@ -5,22 +5,10 @@
 
 package dev.sebaubuntu.athena
 
-import android.app.Application
 import com.google.android.material.color.DynamicColors
-import dev.sebaubuntu.athena.repositories.PreferencesRepository
-import dev.sebaubuntu.athena.utils.ModulesManager
-import dev.sebaubuntu.athena.utils.PreferencesManager
-import kotlinx.coroutines.MainScope
+import dev.sebaubuntu.athena.common.AthenaApplication as CommonAthenaApplication
 
-class AthenaApplication : Application() {
-    val coroutineScope = MainScope()
-
-    val modulesManager by lazy { ModulesManager(this) }
-    val preferencesManager by lazy { PreferencesManager.get(this) }
-
-    // Repositories
-    val preferencesRepository by lazy { PreferencesRepository(preferencesManager, coroutineScope) }
-
+class AthenaApplication : CommonAthenaApplication() {
     override fun onCreate() {
         super.onCreate()
 

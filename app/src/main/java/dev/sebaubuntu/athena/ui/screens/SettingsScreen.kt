@@ -44,16 +44,16 @@ import androidx.core.net.toUri
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import dev.sebaubuntu.athena.R
+import dev.sebaubuntu.athena.common.R
+import dev.sebaubuntu.athena.common.models.Theme
+import dev.sebaubuntu.athena.common.ui.LocalPermissionsManager
+import dev.sebaubuntu.athena.common.viewmodels.SettingsViewModel
 import dev.sebaubuntu.athena.core.models.Result
-import dev.sebaubuntu.athena.models.Theme
-import dev.sebaubuntu.athena.ui.LocalPermissionsManager
 import dev.sebaubuntu.athena.ui.LocalSnackbarHostState
 import dev.sebaubuntu.athena.ui.composables.EnumPreferenceListItem
 import dev.sebaubuntu.athena.ui.composables.PreferenceCategoryCard
 import dev.sebaubuntu.athena.ui.composables.PreferenceListItem
 import dev.sebaubuntu.athena.ui.composables.SwitchPreferenceListItem
-import dev.sebaubuntu.athena.viewmodels.SettingsViewModel
 
 /**
  * App settings screen.
@@ -185,7 +185,9 @@ private fun ExportDataCard(
                 )
             }
 
-            is SettingsViewModel.ExportDataStatus.Done -> when (exportDataStatus.result) {
+            is SettingsViewModel.ExportDataStatus.Done -> when (
+                val result = exportDataStatus.result
+            ) {
                 is Result.Success -> {
                     when (
                         snackbarHostState.showSnackbar(
@@ -199,7 +201,7 @@ private fun ExportDataCard(
                                 Intent.createChooser(
                                     Intent(
                                         Intent.ACTION_VIEW,
-                                        exportDataStatus.result.data,
+                                        result.data,
                                     ),
                                     context.getString(
                                         R.string.export_data_open_file,
@@ -216,7 +218,7 @@ private fun ExportDataCard(
                     snackbarHostState.showSnackbar(
                         message = context.getString(
                             R.string.export_data_error,
-                            exportDataStatus.result.error.name,
+                            result.error.name,
                         ),
                         withDismissAction = true,
                     )
