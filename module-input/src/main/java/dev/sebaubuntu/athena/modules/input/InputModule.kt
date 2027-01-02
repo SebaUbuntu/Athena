@@ -133,7 +133,7 @@ class InputModule(context: Context) : Module {
         identifier: Resource.Identifier,
     ) = Screen.CardListScreen(
         identifier = identifier,
-        title = R.string.input_device_title.asText(id.toString()),
+        title = R.string.input_device_title.asText(id),
         elements = listOfNotNull(
             Element.Card(
                 name = "general",
