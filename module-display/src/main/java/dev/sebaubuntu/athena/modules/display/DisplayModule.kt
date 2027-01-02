@@ -15,11 +15,11 @@ import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.display.ext.displayFlow
 import dev.sebaubuntu.athena.modules.display.ext.displaysFlow
@@ -38,9 +38,9 @@ class DisplayModule(context: Context) : Module {
 
     override val id = "display"
 
-    override val name = LocalizedString(R.string.section_display_name)
+    override val name = R.string.section_display_name.asText()
 
-    override val description = LocalizedString(R.string.section_display_description)
+    override val description = R.string.section_display_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_display.asImage()
 
@@ -55,10 +55,7 @@ class DisplayModule(context: Context) : Module {
                 elements = displays.map { display ->
                     Element.Item(
                         name = "${display.displayId}",
-                        title = LocalizedString(
-                            R.string.display_title,
-                            display.displayId,
-                        ),
+                        title = R.string.display_title.asText(display.displayId),
                         navigateTo = identifier / "${display.displayId}",
                         image = dev.sebaubuntu.athena.core.R.drawable.ic_display
                             .asImage(),
@@ -91,23 +88,20 @@ class DisplayModule(context: Context) : Module {
         identifier: Resource.Identifier,
     ) = Screen.CardListScreen(
         identifier = identifier,
-        title = LocalizedString(
-            R.string.display_title,
-            displayId,
-        ),
+        title = R.string.display_title.asText(displayId),
         elements = listOfNotNull(
             Element.Card(
                 name = "general",
-                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                 elements = listOfNotNull(
                     Element.Item(
                         name = "id",
-                        title = LocalizedString(R.string.display_id),
+                        title = R.string.display_id.asText(),
                         value = Value(displayId),
                     ),
                     Element.Item(
                         name = "name",
-                        title = LocalizedString(R.string.display_name),
+                        title = R.string.display_name.asText(),
                         value = Value(name),
                     ),
                     *if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -116,44 +110,44 @@ class DisplayModule(context: Context) : Module {
                                 deviceProductInfo.name?.let {
                                     Element.Item(
                                         name = "product_name",
-                                        title = LocalizedString(R.string.display_product_name),
+                                        title = R.string.display_product_name.asText(),
                                         value = Value(it),
                                     )
                                 },
                                 Element.Item(
                                     name = "manufacturer_pnp_id",
-                                    title = LocalizedString(R.string.display_manufacturer_pnp_id),
+                                    title = R.string.display_manufacturer_pnp_id.asText(),
                                     value = Value(deviceProductInfo.manufacturerPnpId),
                                 ),
                                 Element.Item(
                                     name = "manufacturer_product_id",
-                                    title = LocalizedString(R.string.display_manufacturer_product_id),
+                                    title = R.string.display_manufacturer_product_id.asText(),
                                     value = Value(deviceProductInfo.productId),
                                 ),
                                 deviceProductInfo.modelYear.takeIf { it != -1 }?.let {
                                     Element.Item(
                                         name = "model_year",
-                                        title = LocalizedString(R.string.display_model_year),
+                                        title = R.string.display_model_year.asText(),
                                         value = Value(it),
                                     )
                                 },
                                 deviceProductInfo.manufactureWeek.takeIf { it != -1 }?.let {
                                     Element.Item(
                                         name = "manufacture_week",
-                                        title = LocalizedString(R.string.display_manufacture_week),
+                                        title = R.string.display_manufacture_week.asText(),
                                         value = Value(it),
                                     )
                                 },
                                 deviceProductInfo.manufactureYear.takeIf { it != -1 }?.let {
                                     Element.Item(
                                         name = "manufacture_year",
-                                        title = LocalizedString(R.string.display_manufacture_year),
+                                        title = R.string.display_manufacture_year.asText(),
                                         value = Value(it),
                                     )
                                 },
                                 Element.Item(
                                     name = "connection_to_sink_type",
-                                    title = LocalizedString(R.string.display_connection_to_sink_type),
+                                    title = R.string.display_connection_to_sink_type.asText(),
                                     value = Value(
                                         deviceProductInfo.connectionToSinkType,
                                         connectionToSinkTypeToStringResId,
@@ -166,12 +160,12 @@ class DisplayModule(context: Context) : Module {
                     },
                     Element.Item(
                         name = "is_valid",
-                        title = LocalizedString(R.string.display_is_valid),
+                        title = R.string.display_is_valid.asText(),
                         value = Value(isValid),
                     ),
                     Element.Item(
                         name = "flags",
-                        title = LocalizedString(R.string.display_flags),
+                        title = R.string.display_flags.asText(),
                         value = Value.Bitmask(
                             value = flags,
                             valueToStringResId = mapOf(
@@ -198,7 +192,7 @@ class DisplayModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         Element.Item(
                             name = "is_hdr",
-                            title = LocalizedString(R.string.display_is_hdr),
+                            title = R.string.display_is_hdr.asText(),
                             value = Value(isHdr),
                         )
                     } else {
@@ -207,7 +201,7 @@ class DisplayModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         Element.Item(
                             name = "is_wide_color_gamut",
-                            title = LocalizedString(R.string.display_is_wide_color_gamut),
+                            title = R.string.display_is_wide_color_gamut.asText(),
                             value = Value(isWideColorGamut),
                         )
                     } else {
@@ -217,7 +211,7 @@ class DisplayModule(context: Context) : Module {
                         preferredWideGamutColorSpace?.let {
                             Element.Item(
                                 name = "preferred_wcg_color_space",
-                                title = LocalizedString(R.string.display_preferred_wcg_color_space),
+                                title = R.string.display_preferred_wcg_color_space.asText(),
                                 value = Value(it.name),
                             )
                         }
@@ -227,7 +221,7 @@ class DisplayModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         Element.Item(
                             name = "is_minimal_post_processing_supported",
-                            title = LocalizedString(R.string.display_is_minimal_post_processing_supported),
+                            title = R.string.display_is_minimal_post_processing_supported.asText(),
                             value = Value(isMinimalPostProcessingSupported),
                         )
                     } else {
@@ -237,7 +231,7 @@ class DisplayModule(context: Context) : Module {
                         inputManager.getHostUsiVersion(this)?.let {
                             Element.Item(
                                 name = "host_usi_version",
-                                title = LocalizedString(R.string.display_host_usi_version),
+                                title = R.string.display_host_usi_version.asText(),
                                 value = Value(
                                     "${it.majorVersion}.${it.minorVersion}",
                                 ),
@@ -252,22 +246,19 @@ class DisplayModule(context: Context) : Module {
                 supportedModes.map {
                     Element.Card(
                         name = "mode_${it.modeId}",
-                        title = LocalizedString(
-                            when (it == currentMode) {
-                                true -> R.string.display_mode_active
-                                false -> R.string.display_mode_not_active
-                            },
-                            it.modeId,
-                        ),
+                        title = when (it == currentMode) {
+                            true -> R.string.display_mode_active
+                            false -> R.string.display_mode_not_active
+                        }.asText(it.modeId),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "id",
-                                title = LocalizedString(R.string.display_mode_id),
+                                title = R.string.display_mode_id.asText(),
                                 value = Value(it.modeId),
                             ),
                             Element.Item(
                                 name = "resolution",
-                                title = LocalizedString(R.string.display_mode_resolution),
+                                title = R.string.display_mode_resolution.asText(),
                                 value = Value(
                                     "${it.physicalWidth}x${it.physicalHeight}@${it.refreshRate}",
                                     R.string.display_mode_resolution_format,
@@ -277,7 +268,7 @@ class DisplayModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 Element.Item(
                                     name = "alternative_refresh_rates",
-                                    title = LocalizedString(R.string.display_mode_alternative_refresh_rates),
+                                    title = R.string.display_mode_alternative_refresh_rates.asText(),
                                     value = Value(
                                         it.alternativeRefreshRates.toTypedArray(),
                                     ),
@@ -287,7 +278,7 @@ class DisplayModule(context: Context) : Module {
                             },
                             Element.Item(
                                 name = "supported_hdr_types",
-                                title = LocalizedString(R.string.display_mode_supported_hdr_types),
+                                title = R.string.display_mode_supported_hdr_types.asText(),
                                 value = Value(
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                                         it.supportedHdrTypes.toTypedArray()

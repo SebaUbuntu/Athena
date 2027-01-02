@@ -12,11 +12,11 @@ import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.thermal.ext.thermalStatusFlow
 import kotlinx.coroutines.flow.channelFlow
@@ -32,9 +32,9 @@ class ThermalModule(context: Context) : Module {
 
     override val id = "thermal"
 
-    override val name = LocalizedString(R.string.section_thermal_name)
+    override val name = R.string.section_thermal_name.asText()
 
-    override val description = LocalizedString(R.string.section_thermal_description)
+    override val description = R.string.section_thermal_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_thermostat.asImage()
 
@@ -47,15 +47,15 @@ class ThermalModule(context: Context) : Module {
             val updateData = {
                 val screen = Screen.CardListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.section_thermal_name),
+                    title = R.string.section_thermal_name.asText(),
                     elements = listOf(
                         Element.Card(
                             name = "general",
-                            title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                            title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "thermal_status",
-                                    title = LocalizedString(R.string.thermal_status),
+                                    title = R.string.thermal_status.asText(),
                                     value = thermalStatus?.let {
                                         Value(
                                             it,

@@ -11,11 +11,11 @@ import androidx.annotation.StringRes
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.cpu.models.Cache
 import dev.sebaubuntu.athena.modules.cpu.models.LinuxCpu
@@ -34,9 +34,9 @@ class CpuModule : Module {
 
     override val id = "cpu"
 
-    override val name = LocalizedString(R.string.section_cpu_name)
+    override val name = R.string.section_cpu_name.asText()
 
-    override val description = LocalizedString(R.string.section_cpu_description)
+    override val description = R.string.section_cpu_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board.asImage()
 
@@ -50,33 +50,33 @@ class CpuModule : Module {
                 elements = listOf(
                     Element.Card(
                         name = "abi",
-                        title = LocalizedString(R.string.cpu_abi),
+                        title = R.string.cpu_abi.asText(),
                         elements = listOf(
                             Element.Item(
                                 name = "supported_abis",
-                                title = LocalizedString(R.string.cpu_supported_abis),
+                                title = R.string.cpu_supported_abis.asText(),
                                 value = Value(Build.SUPPORTED_ABIS),
                             ),
                             Element.Item(
                                 name = "supported_64_bit_abis",
-                                title = LocalizedString(R.string.cpu_supported_64_bit_abis),
+                                title = R.string.cpu_supported_64_bit_abis.asText(),
                                 value = Value(Build.SUPPORTED_64_BIT_ABIS),
                             ),
                             Element.Item(
                                 name = "supported_32_bit_abis",
-                                title = LocalizedString(R.string.cpu_supported_32_bit_abis),
+                                title = R.string.cpu_supported_32_bit_abis.asText(),
                                 value = Value(Build.SUPPORTED_32_BIT_ABIS),
                             ),
                         ),
                     ),
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             CpuInfoUtils.getProcessors().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "processors",
-                                    title = LocalizedString(R.string.cpu_processors),
+                                    title = R.string.cpu_processors.asText(),
                                     navigateTo = identifier / "processors",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                         .asImage(),
@@ -86,7 +86,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getCores().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "cores",
-                                    title = LocalizedString(R.string.cpu_cores),
+                                    title = R.string.cpu_cores.asText(),
                                     navigateTo = identifier / "cores",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                         .asImage(),
@@ -96,7 +96,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getClusters().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "clusters",
-                                    title = LocalizedString(R.string.cpu_clusters),
+                                    title = R.string.cpu_clusters.asText(),
                                     navigateTo = identifier / "clusters",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                         .asImage(),
@@ -106,7 +106,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getPackages().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "packages",
-                                    title = LocalizedString(R.string.cpu_packages),
+                                    title = R.string.cpu_packages.asText(),
                                     navigateTo = identifier / "packages",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board
                                         .asImage(),
@@ -116,7 +116,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getUarchs().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "uarchs",
-                                    title = LocalizedString(R.string.cpu_uarchs),
+                                    title = R.string.cpu_uarchs.asText(),
                                     navigateTo = identifier / "uarchs",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_architecture
                                         .asImage(),
@@ -126,7 +126,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getL1iCaches().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "l1i_caches",
-                                    title = LocalizedString(R.string.cpu_l1i_caches),
+                                    title = R.string.cpu_l1i_caches.asText(),
                                     navigateTo = identifier / "l1i_caches",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                                         .asImage(),
@@ -136,7 +136,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getL1dCaches().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "l1d_caches",
-                                    title = LocalizedString(R.string.cpu_l1d_caches),
+                                    title = R.string.cpu_l1d_caches.asText(),
                                     navigateTo = identifier / "l1d_caches",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                                         .asImage(),
@@ -146,7 +146,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getL2Caches().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "l2_caches",
-                                    title = LocalizedString(R.string.cpu_l2_caches),
+                                    title = R.string.cpu_l2_caches.asText(),
                                     navigateTo = identifier / "l2_caches",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                                         .asImage(),
@@ -156,7 +156,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getL3Caches().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "l3_caches",
-                                    title = LocalizedString(R.string.cpu_l3_caches),
+                                    title = R.string.cpu_l3_caches.asText(),
                                     navigateTo = identifier / "l3_caches",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                                         .asImage(),
@@ -166,7 +166,7 @@ class CpuModule : Module {
                             CpuInfoUtils.getL4Caches().takeIf { it.isNotEmpty() }?.let {
                                 Element.Item(
                                     name = "l4_caches",
-                                    title = LocalizedString(R.string.cpu_l4_caches),
+                                    title = R.string.cpu_l4_caches.asText(),
                                     navigateTo = identifier / "l4_caches",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                                         .asImage(),
@@ -187,14 +187,11 @@ class CpuModule : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.cpu_clusters),
+                    title = R.string.cpu_clusters.asText(),
                     elements = clusters.map {
                         Element.Item(
                             name = "${it.clusterId}",
-                            title = LocalizedString(
-                                R.string.cpu_cluster_title,
-                                it.clusterId,
-                            ),
+                            title = R.string.cpu_cluster_title.asText(it.clusterId),
                             navigateTo = identifier / "${it.clusterId}",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                 .asImage(),
@@ -218,60 +215,57 @@ class CpuModule : Module {
                     val screen = cluster?.let { cluster ->
                         Screen.CardListScreen(
                             identifier = identifier,
-                            title = LocalizedString(
-                                R.string.cpu_cluster_title,
-                                cluster.clusterId,
-                            ),
+                            title = R.string.cpu_cluster_title.asText(cluster.clusterId),
                             elements = listOfNotNull(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOfNotNull(
                                         Element.Item(
                                             name = "processor_start",
-                                            title = LocalizedString(R.string.cpu_processor_start),
+                                            title = R.string.cpu_processor_start.asText(),
                                             value = Value(cluster.processorStart),
                                         ),
                                         Element.Item(
                                             name = "processor_count",
-                                            title = LocalizedString(R.string.cpu_processor_count),
+                                            title = R.string.cpu_processor_count.asText(),
                                             value = Value(cluster.processorCount),
                                         ),
                                         Element.Item(
                                             name = "core_start",
-                                            title = LocalizedString(R.string.cpu_core_start),
+                                            title = R.string.cpu_core_start.asText(),
                                             value = Value(cluster.coreStart),
                                         ),
                                         Element.Item(
                                             name = "core_count",
-                                            title = LocalizedString(R.string.cpu_core_count),
+                                            title = R.string.cpu_core_count.asText(),
                                             value = Value(cluster.coreCount),
                                         ),
                                         Element.Item(
                                             name = "cluster_id",
-                                            title = LocalizedString(R.string.cpu_cluster_id),
+                                            title = R.string.cpu_cluster_id.asText(),
                                             value = Value(cluster.clusterId),
                                         ),
                                         Element.Item(
                                             name = "vendor",
-                                            title = LocalizedString(R.string.cpu_vendor),
+                                            title = R.string.cpu_vendor.asText(),
                                             value = Value(cluster.vendor),
                                         ),
                                         Element.Item(
                                             name = "uarch",
-                                            title = LocalizedString(R.string.cpu_uarch),
+                                            title = R.string.cpu_uarch.asText(),
                                             value = Value(cluster.uarch),
                                         ),
                                         cluster.cpuid?.let {
                                             Element.Item(
                                                 name = "cpuid",
-                                                title = LocalizedString(R.string.cpu_cpuid),
+                                                title = R.string.cpu_cpuid.asText(),
                                                 value = Value(it),
                                             )
                                         },
                                         Element.Item(
                                             name = "frequency",
-                                            title = LocalizedString(R.string.cpu_frequency),
+                                            title = R.string.cpu_frequency.asText(),
                                             value = Value(cluster.frequency),
                                         ),
                                     ),
@@ -296,14 +290,11 @@ class CpuModule : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.cpu_cores),
+                    title = R.string.cpu_cores.asText(),
                     elements = cores.map { core ->
                         Element.Item(
                             name = "${core.coreId}",
-                            title = LocalizedString(
-                                R.string.cpu_core_title,
-                                core.coreId,
-                            ),
+                            title = R.string.cpu_core_title.asText(core.coreId),
                             navigateTo = identifier / "${core.coreId}",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                 .asImage(),
@@ -327,55 +318,52 @@ class CpuModule : Module {
                     val screen = core?.let { core ->
                         Screen.CardListScreen(
                             identifier = identifier,
-                            title = LocalizedString(
-                                R.string.cpu_core_title,
-                                core.coreId,
-                            ),
+                            title = R.string.cpu_core_title.asText(core.coreId),
                             elements = listOfNotNull(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOfNotNull(
                                         Element.Item(
                                             name = "processor_start",
-                                            title = LocalizedString(R.string.cpu_processor_start),
+                                            title = R.string.cpu_processor_start.asText(),
                                             value = Value(core.processorStart),
                                         ),
                                         Element.Item(
                                             name = "processor_count",
-                                            title = LocalizedString(R.string.cpu_processor_count),
+                                            title = R.string.cpu_processor_count.asText(),
                                             value = Value(core.processorCount),
                                         ),
                                         Element.Item(
                                             name = "core_id",
-                                            title = LocalizedString(R.string.cpu_core_id),
+                                            title = R.string.cpu_core_id.asText(),
                                             value = Value(core.coreId),
                                         ),
                                         Element.Item(
                                             name = "${core.cluster.clusterId}",
-                                            title = LocalizedString(R.string.cpu_cluster_id),
+                                            title = R.string.cpu_cluster_id.asText(),
                                             value = Value(core.cluster.clusterId),
                                         ),
                                         Element.Item(
                                             name = "vendor",
-                                            title = LocalizedString(R.string.cpu_vendor),
+                                            title = R.string.cpu_vendor.asText(),
                                             value = Value(core.vendor),
                                         ),
                                         Element.Item(
                                             name = "uarch",
-                                            title = LocalizedString(R.string.cpu_uarch),
+                                            title = R.string.cpu_uarch.asText(),
                                             value = Value(core.uarch),
                                         ),
                                         core.cpuid?.let {
                                             Element.Item(
                                                 name = "cpuid",
-                                                title = LocalizedString(R.string.cpu_cpuid),
+                                                title = R.string.cpu_cpuid.asText(),
                                                 value = Value(it),
                                             )
                                         },
                                         Element.Item(
                                             name = "frequency",
-                                            title = LocalizedString(R.string.cpu_frequency),
+                                            title = R.string.cpu_frequency.asText(),
                                             value = Value(core.frequency),
                                         ),
                                     ),
@@ -434,14 +422,11 @@ class CpuModule : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.cpu_packages),
+                    title = R.string.cpu_packages.asText(),
                     elements = packages.withIndex().map { (index, value) ->
                         Element.Item(
                             name = "$index",
-                            title = LocalizedString(
-                                R.string.cpu_package_title,
-                                index,
-                            ),
+                            title = R.string.cpu_package_title.asText(index),
                             navigateTo = identifier / "$index",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_developer_board
                                 .asImage(),
@@ -466,48 +451,45 @@ class CpuModule : Module {
                     val screen = value?.let { (index, value) ->
                         Screen.CardListScreen(
                             identifier = identifier,
-                            title = LocalizedString(
-                                R.string.cpu_package_title,
-                                index,
-                            ),
+                            title = R.string.cpu_package_title.asText(index),
                             elements = listOf(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOf(
                                         Element.Item(
                                             name = "name",
-                                            title = LocalizedString(R.string.cpu_package_name),
+                                            title = R.string.cpu_package_name.asText(),
                                             value = Value(value.name),
                                         ),
                                         Element.Item(
                                             name = "processor_start",
-                                            title = LocalizedString(R.string.cpu_processor_start),
+                                            title = R.string.cpu_processor_start.asText(),
                                             value = Value(value.processorStart),
                                         ),
                                         Element.Item(
                                             name = "processor_count",
-                                            title = LocalizedString(R.string.cpu_processor_count),
+                                            title = R.string.cpu_processor_count.asText(),
                                             value = Value(value.processorCount),
                                         ),
                                         Element.Item(
                                             name = "core_start",
-                                            title = LocalizedString(R.string.cpu_core_start),
+                                            title = R.string.cpu_core_start.asText(),
                                             value = Value(value.coreStart),
                                         ),
                                         Element.Item(
                                             name = "core_count",
-                                            title = LocalizedString(R.string.cpu_core_count),
+                                            title = R.string.cpu_core_count.asText(),
                                             value = Value(value.coreCount),
                                         ),
                                         Element.Item(
                                             name = "cluster_start",
-                                            title = LocalizedString(R.string.cpu_cluster_start),
+                                            title = R.string.cpu_cluster_start.asText(),
                                             value = Value(value.clusterStart),
                                         ),
                                         Element.Item(
                                             name = "cluster_count",
-                                            title = LocalizedString(R.string.cpu_cluster_count),
+                                            title = R.string.cpu_cluster_count.asText(),
                                             value = Value(value.clusterCount),
                                         ),
                                     ),
@@ -531,14 +513,11 @@ class CpuModule : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.cpu_processors),
+                    title = R.string.cpu_processors.asText(),
                     elements = processors.map {
                         Element.Item(
                             name = "${it.linuxId}",
-                            title = LocalizedString(
-                                R.string.cpu_processor,
-                                it.linuxId,
-                            ),
+                            title = R.string.cpu_processor.asText(it.linuxId),
                             navigateTo = identifier / "${it.linuxId}",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_memory
                                 .asImage(),
@@ -564,85 +543,82 @@ class CpuModule : Module {
 
                         Screen.CardListScreen(
                             identifier = identifier,
-                            title = LocalizedString(
-                                R.string.cpu_processor,
-                                processor.linuxId,
-                            ),
+                            title = R.string.cpu_processor.asText(processor.linuxId),
                             elements = listOf(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOfNotNull(
                                         Element.Item(
                                             name = "smt_id",
-                                            title = LocalizedString(R.string.cpu_processor_smt_id),
+                                            title = R.string.cpu_processor_smt_id.asText(),
                                             value = Value(processor.smtId),
                                         ),
                                         Element.Item(
                                             name = "core_id",
-                                            title = LocalizedString(R.string.cpu_core_id),
+                                            title = R.string.cpu_core_id.asText(),
                                             value = Value(processor.core.coreId),
                                         ),
                                         Element.Item(
                                             name = "cluster_id",
-                                            title = LocalizedString(R.string.cpu_cluster_id),
+                                            title = R.string.cpu_cluster_id.asText(),
                                             value = Value(processor.cluster.clusterId),
                                         ),
                                         Element.Item(
                                             name = "linux_id",
-                                            title = LocalizedString(R.string.cpu_processor_linux_id),
+                                            title = R.string.cpu_processor_linux_id.asText(),
                                             value = Value(processor.linuxId),
                                         ),
                                         processor.apicId?.let {
                                             Element.Item(
                                                 name = "apic_id",
-                                                title = LocalizedString(R.string.cpu_processor_apic_id),
+                                                title = R.string.cpu_processor_apic_id.asText(),
                                                 value = Value(it),
                                             )
                                         },
                                         Element.Item(
                                             name = "cache",
-                                            title = LocalizedString(R.string.cpu_processor_cache),
+                                            title = R.string.cpu_processor_cache.asText(),
                                             value = Value(processor.cache.toString()),
                                         ),
                                     ),
                                 ),
                                 Element.Card(
                                     name = "status",
-                                    title = LocalizedString(R.string.cpu_status),
+                                    title = R.string.cpu_status.asText(),
                                     elements = listOfNotNull(
                                         linuxCpu.isOnline?.let {
                                             Element.Item(
                                                 name = "is_online",
-                                                title = LocalizedString(R.string.cpu_is_online),
+                                                title = R.string.cpu_is_online.asText(),
                                                 value = Value(it),
                                             )
                                         },
                                         linuxCpu.currentFrequencyHz?.let { currentFrequencyHz ->
                                             Element.Item(
                                                 name = "current_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_current_frequency),
+                                                title = R.string.cpu_current_frequency.asText(),
                                                 value = Value.FrequencyValue(currentFrequencyHz),
                                             )
                                         },
                                         linuxCpu.minimumFrequencyHz?.let { minimumFrequencyHz ->
                                             Element.Item(
                                                 name = "minimum_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_minimum_frequency),
+                                                title = R.string.cpu_minimum_frequency.asText(),
                                                 value = Value.FrequencyValue(minimumFrequencyHz),
                                             )
                                         },
                                         linuxCpu.maximumFrequencyHz?.let { maximumFrequencyHz ->
                                             Element.Item(
                                                 name = "maximum_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_maximum_frequency),
+                                                title = R.string.cpu_maximum_frequency.asText(),
                                                 value = Value.FrequencyValue(maximumFrequencyHz),
                                             )
                                         },
                                         linuxCpu.scalingCurrentFrequencyHz?.let { scalingCurrentFrequencyHz ->
                                             Element.Item(
                                                 name = "scaling_current_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_scaling_current_frequency),
+                                                title = R.string.cpu_scaling_current_frequency.asText(),
                                                 value = Value.FrequencyValue(
                                                     scalingCurrentFrequencyHz
                                                 ),
@@ -651,7 +627,7 @@ class CpuModule : Module {
                                         linuxCpu.scalingMinimumFrequencyHz?.let { scalingMinimumFrequencyHz ->
                                             Element.Item(
                                                 name = "scaling_minimum_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_scaling_minimum_frequency),
+                                                title = R.string.cpu_scaling_minimum_frequency.asText(),
                                                 value = Value.FrequencyValue(
                                                     scalingMinimumFrequencyHz
                                                 ),
@@ -660,7 +636,7 @@ class CpuModule : Module {
                                         linuxCpu.scalingMaximumFrequencyHz?.let { scalingMaximumFrequencyHz ->
                                             Element.Item(
                                                 name = "scaling_maximum_frequency_hz",
-                                                title = LocalizedString(R.string.cpu_scaling_maximum_frequency),
+                                                title = R.string.cpu_scaling_maximum_frequency.asText(),
                                                 value = Value.FrequencyValue(
                                                     scalingMaximumFrequencyHz
                                                 ),
@@ -687,14 +663,11 @@ class CpuModule : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.cpu_uarchs),
+                    title = R.string.cpu_uarchs.asText(),
                     elements = uarchs.withIndex().map { (index, uarchInfo) ->
                         Element.Item(
                             name = "$index",
-                            title = LocalizedString(
-                                R.string.cpu_uarch_title,
-                                index,
-                            ),
+                            title = R.string.cpu_uarch_title.asText(index),
                             navigateTo = identifier / "$index",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_architecture
                                 .asImage(),
@@ -719,35 +692,32 @@ class CpuModule : Module {
                     val screen = uarch?.let { (index, uarch) ->
                         Screen.CardListScreen(
                             identifier = identifier,
-                            title = LocalizedString(
-                                R.string.cpu_uarch_title,
-                                index,
-                            ),
+                            title = R.string.cpu_uarch_title.asText(index),
                             elements = listOfNotNull(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOfNotNull(
                                         Element.Item(
                                             name = "uarch",
-                                            title = LocalizedString(R.string.cpu_uarch),
+                                            title = R.string.cpu_uarch.asText(),
                                             value = Value(uarch.uarch),
                                         ),
                                         uarch.cpuid?.let {
                                             Element.Item(
                                                 name = "cpuid",
-                                                title = LocalizedString(R.string.cpu_cpuid),
+                                                title = R.string.cpu_cpuid.asText(),
                                                 value = Value(it),
                                             )
                                         },
                                         Element.Item(
                                             name = "processor_count",
-                                            title = LocalizedString(R.string.cpu_processor_count),
+                                            title = R.string.cpu_processor_count.asText(),
                                             value = Value(uarch.processorCount),
                                         ),
                                         Element.Item(
                                             name = "core_count",
-                                            title = LocalizedString(R.string.cpu_core_count),
+                                            title = R.string.cpu_core_count.asText(),
                                             value = Value(uarch.coreCount),
                                         ),
                                     ),
@@ -780,14 +750,11 @@ class CpuModule : Module {
 
             val screen = Screen.ItemListScreen(
                 identifier = identifier,
-                title = LocalizedString(cachesStringResId),
+                title = cachesStringResId.asText(),
                 elements = caches.withIndex().map { (index, _) ->
                     Element.Item(
                         name = "$index",
-                        title = LocalizedString(
-                            cacheStringResId,
-                            index,
-                        ),
+                        title = cacheStringResId.asText(index),
                         navigateTo = identifier / "$index",
                         image = dev.sebaubuntu.athena.core.R.drawable.ic_memory_alt
                             .asImage(),
@@ -811,53 +778,50 @@ class CpuModule : Module {
                 val screen = cache?.let { (index, cache) ->
                     Screen.CardListScreen(
                         identifier = identifier,
-                        title = LocalizedString(
-                            cacheStringResId,
-                            index,
-                        ),
+                        title = cacheStringResId.asText(index),
                         elements = listOfNotNull(
                             Element.Card(
                                 name = "general",
-                                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                 elements = listOfNotNull(
                                     Element.Item(
                                         name = "size",
-                                        title = LocalizedString(R.string.cpu_cache_size),
+                                        title = R.string.cpu_cache_size.asText(),
                                         value = Value.Bytes(cache.size.toLong()),
                                     ),
                                     Element.Item(
                                         name = "associativity",
-                                        title = LocalizedString(R.string.cpu_cache_associativity),
+                                        title = R.string.cpu_cache_associativity.asText(),
                                         value = Value(cache.associativity),
                                     ),
                                     Element.Item(
                                         name = "sets",
-                                        title = LocalizedString(R.string.cpu_cache_sets),
+                                        title = R.string.cpu_cache_sets.asText(),
                                         value = Value(cache.sets),
                                     ),
                                     Element.Item(
                                         name = "partitions",
-                                        title = LocalizedString(R.string.cpu_cache_partitions),
+                                        title = R.string.cpu_cache_partitions.asText(),
                                         value = Value(cache.partitions),
                                     ),
                                     Element.Item(
                                         name = "line_size",
-                                        title = LocalizedString(R.string.cpu_cache_line_size),
+                                        title = R.string.cpu_cache_line_size.asText(),
                                         value = Value(cache.lineSize),
                                     ),
                                     Element.Item(
                                         name = "flags",
-                                        title = LocalizedString(R.string.cpu_cache_flags),
+                                        title = R.string.cpu_cache_flags.asText(),
                                         value = Value(cache.flags),
                                     ),
                                     Element.Item(
                                         name = "processor_start",
-                                        title = LocalizedString(R.string.cpu_processor_start),
+                                        title = R.string.cpu_processor_start.asText(),
                                         value = Value(cache.processorStart),
                                     ),
                                     Element.Item(
                                         name = "processor_count",
-                                        title = LocalizedString(R.string.cpu_processor_count),
+                                        title = R.string.cpu_processor_count.asText(),
                                         value = Value(cache.processorCount),
                                     ),
                                 ),
@@ -877,31 +841,31 @@ class CpuModule : Module {
 
     private fun Midr.getCardElement() = Element.Card(
         name = "midr",
-        title = LocalizedString(R.string.cpu_midr),
+        title = R.string.cpu_midr.asText(),
         elements = listOf(
             Element.Item(
                 name = "implementer",
-                title = LocalizedString(R.string.cpu_midr_implementer),
+                title = R.string.cpu_midr_implementer.asText(),
                 value = Value(implementer),
             ),
             Element.Item(
                 name = "variant",
-                title = LocalizedString(R.string.cpu_midr_variant),
+                title = R.string.cpu_midr_variant.asText(),
                 value = Value(variant),
             ),
             Element.Item(
                 name = "architecture",
-                title = LocalizedString(R.string.cpu_midr_architecture),
+                title = R.string.cpu_midr_architecture.asText(),
                 value = Value(architecture),
             ),
             Element.Item(
                 name = "primary_part_number",
-                title = LocalizedString(R.string.cpu_midr_primary_part_number),
+                title = R.string.cpu_midr_primary_part_number.asText(),
                 value = Value(primaryPartNumber),
             ),
             Element.Item(
                 name = "revision",
-                title = LocalizedString(R.string.cpu_midr_revision),
+                title = R.string.cpu_midr_revision.asText(),
                 value = Value(revision),
             ),
         ),

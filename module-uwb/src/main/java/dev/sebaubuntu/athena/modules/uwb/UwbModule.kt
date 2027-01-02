@@ -15,11 +15,11 @@ import androidx.core.uwb.exceptions.UwbServiceNotAvailableException
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -33,9 +33,9 @@ class UwbModule(context: Context) : Module {
 
     override val id = "uwb"
 
-    override val name = LocalizedString(R.string.section_uwb_name)
+    override val name = R.string.section_uwb_name.asText()
 
-    override val description = LocalizedString(R.string.section_uwb_description)
+    override val description = R.string.section_uwb_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_communication.asImage()
 
@@ -66,17 +66,17 @@ class UwbModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "supported",
-                                title = LocalizedString(R.string.uwb_supported),
+                                title = R.string.uwb_supported.asText(),
                                 value = Value(isSupported),
                             ),
                             if (isSupported) {
                                 Element.Item(
                                     name = "enabled",
-                                    title = LocalizedString(R.string.uwb_enabled),
+                                    title = R.string.uwb_enabled.asText(),
                                     value = Value(isEnabled),
                                 )
                             } else {
@@ -85,7 +85,7 @@ class UwbModule(context: Context) : Module {
                             if (isSupported && !isEnabled) {
                                 Element.Item(
                                     name = "enable_uwb",
-                                    title = LocalizedString(R.string.uwb_enable_notice),
+                                    title = R.string.uwb_enable_notice.asText(),
                                 )
                             } else {
                                 null
@@ -95,61 +95,61 @@ class UwbModule(context: Context) : Module {
                     sessionScope?.rangingCapabilities?.let {
                         Element.Card(
                             name = "ranging_capabilities",
-                            title = LocalizedString(R.string.uwb_ranging_capabilities),
+                            title = R.string.uwb_ranging_capabilities.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "is_distance_supported",
-                                    title = LocalizedString(R.string.uwb_is_distance_supported),
+                                    title = R.string.uwb_is_distance_supported.asText(),
                                     value = Value(it.isDistanceSupported),
                                 ),
                                 Element.Item(
                                     name = "is_azimuthal_angle_supported",
-                                    title = LocalizedString(R.string.uwb_is_azimuthal_angle_supported),
+                                    title = R.string.uwb_is_azimuthal_angle_supported.asText(),
                                     value = Value(it.isAzimuthalAngleSupported),
                                 ),
                                 Element.Item(
                                     name = "is_elevation_angle_supported",
-                                    title = LocalizedString(R.string.uwb_is_elevation_angle_supported),
+                                    title = R.string.uwb_is_elevation_angle_supported.asText(),
                                     value = Value(it.isElevationAngleSupported),
                                 ),
                                 Element.Item(
                                     name = "min_ranging_interval",
-                                    title = LocalizedString(R.string.uwb_min_ranging_interval),
+                                    title = R.string.uwb_min_ranging_interval.asText(),
                                     value = Value(it.minRangingInterval),
                                 ),
                                 Element.Item(
                                     name = "supported_channels",
-                                    title = LocalizedString(R.string.uwb_supported_channels),
+                                    title = R.string.uwb_supported_channels.asText(),
                                     value = Value(it.supportedChannels.toTypedArray()),
                                 ),
                                 Element.Item(
                                     name = "supported_ntf_configs",
-                                    title = LocalizedString(R.string.uwb_supported_ntf_configs),
+                                    title = R.string.uwb_supported_ntf_configs.asText(),
                                     value = Value(it.supportedNtfConfigs.toTypedArray()),
                                 ),
                                 Element.Item(
                                     name = "supported_config_ids",
-                                    title = LocalizedString(R.string.uwb_supported_config_ids),
+                                    title = R.string.uwb_supported_config_ids.asText(),
                                     value = Value(it.supportedConfigIds.toTypedArray()),
                                 ),
                                 Element.Item(
                                     name = "supported_slot_durations",
-                                    title = LocalizedString(R.string.uwb_supported_slot_durations),
+                                    title = R.string.uwb_supported_slot_durations.asText(),
                                     value = Value(it.supportedSlotDurations.toTypedArray()),
                                 ),
                                 Element.Item(
                                     name = "supported_ranging_update_rates",
-                                    title = LocalizedString(R.string.uwb_supported_ranging_update_rates),
+                                    title = R.string.uwb_supported_ranging_update_rates.asText(),
                                     value = Value(it.supportedRangingUpdateRates.toTypedArray()),
                                 ),
                                 Element.Item(
                                     name = "is_ranging_interval_reconfigure_supported",
-                                    title = LocalizedString(R.string.uwb_is_ranging_interval_reconfigure_supported),
+                                    title = R.string.uwb_is_ranging_interval_reconfigure_supported.asText(),
                                     value = Value(it.isRangingIntervalReconfigureSupported),
                                 ),
                                 Element.Item(
                                     name = "is_background_ranging_supported",
-                                    title = LocalizedString(R.string.uwb_is_background_ranging_supported),
+                                    title = R.string.uwb_is_background_ranging_supported.asText(),
                                     value = Value(it.isBackgroundRangingSupported),
                                 ),
                             ),
@@ -158,11 +158,11 @@ class UwbModule(context: Context) : Module {
                     sessionScope?.localAddress?.let {
                         Element.Card(
                             name = "local_address",
-                            title = LocalizedString(R.string.uwb_local_address),
+                            title = R.string.uwb_local_address.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "address",
-                                    title = LocalizedString(R.string.uwb_local_address_address),
+                                    title = R.string.uwb_local_address_address.asText(),
                                     value = Value(it.address.toHexString()),
                                 )
                             )
@@ -171,16 +171,16 @@ class UwbModule(context: Context) : Module {
                     sessionScope?.uwbComplexChannel?.let {
                         Element.Card(
                             name = "complex_channel",
-                            title = LocalizedString(R.string.uwb_complex_channel),
+                            title = R.string.uwb_complex_channel.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "channel",
-                                    title = LocalizedString(R.string.uwb_complex_channel_channel),
+                                    title = R.string.uwb_complex_channel_channel.asText(),
                                     value = Value(it.channel),
                                 ),
                                 Element.Item(
                                     name = "preamble_index",
-                                    title = LocalizedString(R.string.uwb_complex_channel_preamble_index),
+                                    title = R.string.uwb_complex_channel_preamble_index.asText(),
                                     value = Value(it.preambleIndex),
                                 ),
                             ),

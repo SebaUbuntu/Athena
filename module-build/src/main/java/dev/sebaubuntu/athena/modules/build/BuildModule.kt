@@ -11,11 +11,11 @@ import androidx.security.state.SecurityStateManagerCompat
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -32,9 +32,9 @@ class BuildModule(context: Context) : Module {
 
     override val id = "build"
 
-    override val name = LocalizedString(R.string.section_build_name)
+    override val name = R.string.section_build_name.asText()
 
-    override val description = LocalizedString(R.string.section_build_description)
+    override val description = R.string.section_build_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_build.asImage()
 
@@ -48,87 +48,87 @@ class BuildModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "information",
-                        title = LocalizedString(R.string.build_information),
+                        title = R.string.build_information.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "build_fingerprint",
-                                title = LocalizedString(R.string.build_information_fingerprint),
+                                title = R.string.build_information_fingerprint.asText(),
                                 value = Value(Build.FINGERPRINT),
                             ),
                             Element.Item(
                                 name = "build_tags",
-                                title = LocalizedString(R.string.build_tags),
+                                title = R.string.build_tags.asText(),
                                 value = Value(Build.TAGS),
                             ),
                             Element.Item(
                                 name = "build_type",
-                                title = LocalizedString(R.string.build_type),
+                                title = R.string.build_type.asText(),
                                 value = Value(Build.TYPE),
                             ),
                             Element.Item(
                                 name = "build_date",
-                                title = LocalizedString(R.string.build_date),
+                                title = R.string.build_date.asText(),
                                 value = Value(Date(Build.TIME)),
                             ),
                             Element.Item(
                                 name = "build_host",
-                                title = LocalizedString(R.string.build_host),
+                                title = R.string.build_host.asText(),
                                 value = Value(Build.HOST),
                             ),
                             Element.Item(
                                 name = "build_user",
-                                title = LocalizedString(R.string.build_user),
+                                title = R.string.build_user.asText(),
                                 value = Value(Build.USER),
                             ),
                             Element.Item(
                                 name = "build_id",
-                                title = LocalizedString(R.string.build_id),
+                                title = R.string.build_id.asText(),
                                 value = Value(Build.ID),
                             ),
                             Element.Item(
                                 name = "build_display",
-                                title = LocalizedString(R.string.build_display),
+                                title = R.string.build_display.asText(),
                                 value = Value(Build.DISPLAY),
                             ),
                             Element.Item(
                                 name = "build_version_release",
-                                title = LocalizedString(R.string.build_version_release),
+                                title = R.string.build_version_release.asText(),
                                 value = Value(Build.VERSION.RELEASE),
                             ),
                             Element.Item(
                                 name = "build_version_codename",
-                                title = LocalizedString(R.string.build_version_codename),
+                                title = R.string.build_version_codename.asText(),
                                 value = Value(Build.VERSION.CODENAME),
                             ),
                             Element.Item(
                                 name = "build_version_sdk_int",
-                                title = LocalizedString(R.string.build_version_sdk_int),
+                                title = R.string.build_version_sdk_int.asText(),
                                 value = Value(Build.VERSION.SDK_INT),
                             ),
                             Element.Item(
                                 name = "build_version_preview_sdk_int",
-                                title = LocalizedString(R.string.build_version_preview_sdk_int),
+                                title = R.string.build_version_preview_sdk_int.asText(),
                                 value = Value(Build.VERSION.PREVIEW_SDK_INT),
                             ),
                             Element.Item(
                                 name = "build_security_patch",
-                                title = LocalizedString(R.string.build_security_patch),
+                                title = R.string.build_security_patch.asText(),
                                 value = Value(Build.VERSION.SECURITY_PATCH),
                             ),
                             Element.Item(
                                 name = "build_base_os",
-                                title = LocalizedString(R.string.build_base_os),
+                                title = R.string.build_base_os.asText(),
                                 value = Value(Build.VERSION.BASE_OS),
                             ),
                             Element.Item(
                                 name = "build_version_incremental",
-                                title = LocalizedString(R.string.build_incremental),
+                                title = R.string.build_incremental.asText(),
                                 value = Value(Build.VERSION.INCREMENTAL),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 Element.Item(
                                     name = "build_release_or_codename",
-                                    title = LocalizedString(R.string.build_release_or_codename),
+                                    title = R.string.build_release_or_codename.asText(),
                                     value = Value(Build.VERSION.RELEASE_OR_CODENAME),
                                 )
                             } else {
@@ -137,7 +137,7 @@ class BuildModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 Element.Item(
                                     name = "media_performance_class",
-                                    title = LocalizedString(R.string.build_media_performance_class),
+                                    title = R.string.build_media_performance_class.asText(),
                                     value = Value(Build.VERSION.MEDIA_PERFORMANCE_CLASS),
                                 )
                             } else {
@@ -146,7 +146,7 @@ class BuildModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 Element.Item(
                                     name = "build_release_or_preview_display",
-                                    title = LocalizedString(R.string.build_release_or_preview_display),
+                                    title = R.string.build_release_or_preview_display.asText(),
                                     value = Value(Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY),
                                 )
                             } else {
@@ -156,53 +156,53 @@ class BuildModule(context: Context) : Module {
                     ),
                     Element.Card(
                         name = "jvm",
-                        title = LocalizedString(R.string.jvm),
+                        title = R.string.jvm.asText(),
                         elements = listOf(
                             Element.Item(
                                 name = "name",
-                                title = LocalizedString(R.string.jvm_name),
+                                title = R.string.jvm_name.asText(),
                                 value = System.getProperty("java.vm.name")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "vendor",
-                                title = LocalizedString(R.string.jvm_vendor),
+                                title = R.string.jvm_vendor.asText(),
                                 value = System.getProperty("java.vm.vendor")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "version",
-                                title = LocalizedString(R.string.jvm_version),
+                                title = R.string.jvm_version.asText(),
                                 value = System.getProperty("java.vm.version")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "class_version",
-                                title = LocalizedString(R.string.jvm_class_version),
+                                title = R.string.jvm_class_version.asText(),
                                 value = System.getProperty("java.class.version")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "specification_name",
-                                title = LocalizedString(R.string.jvm_specification_name),
+                                title = R.string.jvm_specification_name.asText(),
                                 value = System.getProperty("java.specification.name")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "specification_vendor",
-                                title = LocalizedString(R.string.jvm_specification_vendor),
+                                title = R.string.jvm_specification_vendor.asText(),
                                 value = System.getProperty("java.specification.vendor")?.let {
                                     Value(it)
                                 },
                             ),
                             Element.Item(
                                 name = "specification_version",
-                                title = LocalizedString(R.string.jvm_specification_version),
+                                title = R.string.jvm_specification_version.asText(),
                                 value = System.getProperty("java.specification.version")?.let {
                                     Value(it)
                                 },
@@ -211,11 +211,11 @@ class BuildModule(context: Context) : Module {
                     ),
                     Element.Card(
                         name = "vendor",
-                        title = LocalizedString(R.string.build_vendor),
+                        title = R.string.build_vendor.asText(),
                         elements = listOf(
                             Element.Item(
                                 name = "security_patch_level",
-                                title = LocalizedString(R.string.build_vendor_security_patch_level),
+                                title = R.string.build_vendor_security_patch_level.asText(),
                                 value = globalSecurityState.getString(
                                     SecurityStateManagerCompat.Companion.KEY_VENDOR_SPL
                                 )?.let {
@@ -226,11 +226,11 @@ class BuildModule(context: Context) : Module {
                     ),
                     Element.Card(
                         name = "kernel",
-                        title = LocalizedString(R.string.kernel),
+                        title = R.string.kernel.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "version",
-                                title = LocalizedString(R.string.kernel_version),
+                                title = R.string.kernel_version.asText(),
                                 value = globalSecurityState.getString(
                                     SecurityStateManagerCompat.Companion.KEY_KERNEL_VERSION
                                 )?.let {
@@ -239,7 +239,7 @@ class BuildModule(context: Context) : Module {
                             ),
                             Element.Item(
                                 name = "complete_version",
-                                title = LocalizedString(R.string.kernel_complete_version),
+                                title = R.string.kernel_complete_version.asText(),
                                 value = System.getProperty("os.version")?.let {
                                     Value(it)
                                 },
@@ -248,17 +248,17 @@ class BuildModule(context: Context) : Module {
                     ),
                     Element.Card(
                         name = "firmware",
-                        title = LocalizedString(R.string.firmware),
+                        title = R.string.firmware.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "bootloader_version",
-                                title = LocalizedString(R.string.firmware_bootloader_version),
+                                title = R.string.firmware_bootloader_version.asText(),
                                 value = Value(Build.BOOTLOADER),
                             ),
                             Build.getRadioVersion()?.let {
                                 Element.Item(
                                     name = "radio_version",
-                                    title = LocalizedString(R.string.firmware_radio_version),
+                                    title = R.string.firmware_radio_version.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -270,11 +270,11 @@ class BuildModule(context: Context) : Module {
                         }?.let { fingerprintedPartitions ->
                             Element.Card(
                                 name = "fingerprinted_partitions",
-                                title = LocalizedString(R.string.fingerprinted_partitions),
+                                title = R.string.fingerprinted_partitions.asText(),
                                 elements = fingerprintedPartitions.map {
                                     Element.Item(
                                         name = it.name,
-                                        title = LocalizedString(it.name),
+                                        title = it.name.asText(),
                                         value = Value(it.fingerprint),
                                     )
                                 },

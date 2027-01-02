@@ -13,11 +13,11 @@ import android.telephony.TelephonyManager
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -33,9 +33,9 @@ class RilModule(context: Context) : Module {
 
     override val id = "ril"
 
-    override val name = LocalizedString(R.string.section_ril_name)
+    override val name = R.string.section_ril_name.asText()
 
-    override val description = LocalizedString(R.string.section_ril_description)
+    override val description = R.string.section_ril_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_call.asImage()
 
@@ -55,12 +55,12 @@ class RilModule(context: Context) : Module {
                     elements = listOf(
                         Element.Card(
                             name = "general",
-                            title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                            title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                             elements = listOfNotNull(
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                     Element.Item(
                                         name = "active_modem_count",
-                                        title = LocalizedString(R.string.ril_active_modem_count),
+                                        title = R.string.ril_active_modem_count.asText(),
                                         value = Value(telephonyManager.activeModemCount),
                                     )
                                 } else {
@@ -69,13 +69,13 @@ class RilModule(context: Context) : Module {
                                 telephonyManager.deviceSoftwareVersion?.let { deviceSoftwareVersion ->
                                     Element.Item(
                                         name = "device_software_version",
-                                        title = LocalizedString(R.string.ril_device_software_version),
+                                        title = R.string.ril_device_software_version.asText(),
                                         value = Value(deviceSoftwareVersion),
                                     )
                                 },
                                 Element.Item(
                                     name = "is_world_phone",
-                                    title = LocalizedString(R.string.ril_is_world_phone),
+                                    title = R.string.ril_is_world_phone.asText(),
                                     value = Value(telephonyManager.isWorldPhone),
                                 ),
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -83,7 +83,7 @@ class RilModule(context: Context) : Module {
                                     telephonyManager.manufacturerCode?.let { manufacturerCode ->
                                         Element.Item(
                                             name = "manufacturer_code",
-                                            title = LocalizedString(R.string.ril_manufacturer_code),
+                                            title = R.string.ril_manufacturer_code.asText(),
                                             value = Value(manufacturerCode),
                                         )
                                     }
@@ -92,7 +92,7 @@ class RilModule(context: Context) : Module {
                                 },
                                 Element.Item(
                                     name = "phone_type",
-                                    title = LocalizedString(R.string.ril_phone_type),
+                                    title = R.string.ril_phone_type.asText(),
                                     value = Value(
                                         telephonyManager.phoneType,
                                         phoneTypeToStringResId,

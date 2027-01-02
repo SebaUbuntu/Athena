@@ -15,11 +15,11 @@ import dev.sebaubuntu.athena.core.ext.buildMap
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.packages.ext.getInstalledPackages
 import dev.sebaubuntu.athena.modules.packages.ext.getPackageInfo
@@ -35,9 +35,9 @@ class PackagesModule(context: Context) : Module {
 
     override val id = "packages"
 
-    override val name = LocalizedString(R.string.section_packages_name)
+    override val name = R.string.section_packages_name.asText()
 
-    override val description = LocalizedString(R.string.section_packages_description)
+    override val description = R.string.section_packages_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_package_2.asImage()
 
@@ -51,18 +51,18 @@ class PackagesModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "apps",
-                                title = LocalizedString(R.string.packages_applications),
+                                title = R.string.packages_applications.asText(),
                                 navigateTo = identifier / "apps",
                                 image = dev.sebaubuntu.athena.core.R.drawable.ic_apps
                                     .asImage(),
                             ),
                             Element.Item(
                                 name = "features",
-                                title = LocalizedString(R.string.packages_features),
+                                title = R.string.packages_features.asText(),
                                 navigateTo = identifier / "features",
                                 image = dev.sebaubuntu.athena.core.R.drawable.ic_extension
                                     .asImage(),
@@ -70,7 +70,7 @@ class PackagesModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                 Element.Item(
                                     name = "modules",
-                                    title = LocalizedString(R.string.packages_modules),
+                                    title = R.string.packages_modules.asText(),
                                     navigateTo = identifier / "modules",
                                     image = dev.sebaubuntu.athena.core.R.drawable.ic_apk_document
                                         .asImage(),
@@ -94,7 +94,7 @@ class PackagesModule(context: Context) : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.packages_applications),
+                    title = R.string.packages_applications.asText(),
                     elements = applicationInfos.map { applicationInfo ->
                         applicationInfo.getElement(
                             packageManager = packageManager,
@@ -136,7 +136,7 @@ class PackagesModule(context: Context) : Module {
             null -> suspend {
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.packages_features),
+                    title = R.string.packages_features.asText(),
                     elements = packageManager.systemAvailableFeatures
                         .sortedBy(FeatureInfo::name)
                         .map { featureInfo -> featureInfo.getElement() },
@@ -160,7 +160,7 @@ class PackagesModule(context: Context) : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.packages_applications),
+                    title = R.string.packages_applications.asText(),
                     elements = packageInfos.map { packageInfo ->
                         packageInfo.getElement(
                             packageManager = packageManager,
@@ -229,16 +229,16 @@ class PackagesModule(context: Context) : Module {
             elements = listOfNotNull(
                 Element.Card(
                     name = "general",
-                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                     elements = listOfNotNull(
                         Element.Item(
                             name = "package_name",
-                            title = LocalizedString(R.string.packages_package_info_package_name),
+                            title = R.string.packages_package_info_package_name.asText(),
                             value = Value(packageName),
                         ),
                         Element.Item(
                             name = "split_names",
-                            title = LocalizedString(R.string.packages_package_info_split_names),
+                            title = R.string.packages_package_info_split_names.asText(),
                             value = Value(splitNames),
                         ),
                     ),
@@ -246,60 +246,60 @@ class PackagesModule(context: Context) : Module {
                 applicationInfo?.run {
                     Element.Card(
                         name = "application",
-                        title = LocalizedString(R.string.packages_application),
+                        title = R.string.packages_application.asText(),
                         elements = listOfNotNull(
                             name?.let { name ->
                                 Element.Item(
                                     name = "name",
-                                    title = LocalizedString(R.string.packages_application_info_name),
+                                    title = R.string.packages_application_info_name.asText(),
                                     value = Value(name),
                                 )
                             },
                             Element.Item(
                                 name = "package_name",
-                                title = LocalizedString(R.string.packages_application_info_package_name),
+                                title = R.string.packages_application_info_package_name.asText(),
                                 value = Value(packageName),
                             ),
                             when (labelRes) {
                                 0 -> null
                                 else -> Element.Item(
                                     name = "label",
-                                    title = LocalizedString(R.string.packages_application_info_label),
+                                    title = R.string.packages_application_info_label.asText(),
                                     value = Value(loadLabel(packageManager).toString()),
                                 )
                             },
                             nonLocalizedLabel?.let { nonLocalizedLabel ->
                                 Element.Item(
                                     name = "non_localized_label",
-                                    title = LocalizedString(R.string.packages_application_info_non_localized_label),
+                                    title = R.string.packages_application_info_non_localized_label.asText(),
                                     value = Value(nonLocalizedLabel.toString()),
                                 )
                             },
                             icon.takeIf { it != 0 }?.let {
                                 Element.Item(
                                     name = "icon",
-                                    title = LocalizedString(R.string.packages_application_info_icon),
+                                    title = R.string.packages_application_info_icon.asText(),
                                     image = loadIcon(packageManager)?.asImage(),
                                 )
                             },
                             banner.takeIf { it != 0 }?.let {
                                 Element.Item(
                                     name = "banner",
-                                    title = LocalizedString(R.string.packages_application_info_banner),
+                                    title = R.string.packages_application_info_banner.asText(),
                                     image = loadBanner(packageManager)?.asImage(),
                                 )
                             },
                             logo.takeIf { it != 0 }?.let {
                                 Element.Item(
                                     name = "logo",
-                                    title = LocalizedString(R.string.packages_application_info_logo),
+                                    title = R.string.packages_application_info_logo.asText(),
                                     image = loadLogo(packageManager)?.asImage(),
                                 )
                             },
                             metaData?.let { metaData ->
                                 Element.Item(
                                     name = "meta_data",
-                                    title = LocalizedString(R.string.packages_application_info_meta_data),
+                                    title = R.string.packages_application_info_meta_data.asText(),
                                     value = Value(
                                         metaData.keySet().mapNotNull { key ->
                                             @Suppress("DEPRECATION")
@@ -313,7 +313,7 @@ class PackagesModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
                                 Element.Item(
                                     name = "is_archived",
-                                    title = LocalizedString(R.string.packages_application_info_is_archived),
+                                    title = R.string.packages_application_info_is_archived.asText(),
                                     value = Value(isArchived),
                                 )
                             } else {
@@ -322,53 +322,53 @@ class PackagesModule(context: Context) : Module {
                             taskAffinity?.let { taskAffinity ->
                                 Element.Item(
                                     name = "task_affinity",
-                                    title = LocalizedString(R.string.packages_application_info_task_affinity),
+                                    title = R.string.packages_application_info_task_affinity.asText(),
                                     value = Value(taskAffinity),
                                 )
                             },
                             permission?.let { permission ->
                                 Element.Item(
                                     name = "permission",
-                                    title = LocalizedString(R.string.packages_application_info_permission),
+                                    title = R.string.packages_application_info_permission.asText(),
                                     value = Value(permission),
                                 )
                             },
                             Element.Item(
                                 name = "process_name",
-                                title = LocalizedString(R.string.packages_application_info_process_name),
+                                title = R.string.packages_application_info_process_name.asText(),
                                 value = Value(processName),
                             ),
                             className?.let { className ->
                                 Element.Item(
                                     name = "class_name",
-                                    title = LocalizedString(R.string.packages_application_info_class_name),
+                                    title = R.string.packages_application_info_class_name.asText(),
                                     value = Value(className),
                                 )
                             },
                             loadDescription(packageManager)?.let { description ->
                                 Element.Item(
                                     name = "description",
-                                    title = LocalizedString(R.string.packages_application_info_description),
+                                    title = R.string.packages_application_info_description.asText(),
                                     value = Value(description.toString()),
                                 )
                             },
                             manageSpaceActivityName?.let { manageSpaceActivityName ->
                                 Element.Item(
                                     name = "manage_space_activity_name",
-                                    title = LocalizedString(R.string.packages_application_info_manage_space_activity_name),
+                                    title = R.string.packages_application_info_manage_space_activity_name.asText(),
                                     value = Value(manageSpaceActivityName),
                                 )
                             },
                             backupAgentName?.let { backupAgentName ->
                                 Element.Item(
                                     name = "backup_agent_name",
-                                    title = LocalizedString(R.string.packages_application_info_backup_agent_name),
+                                    title = R.string.packages_application_info_backup_agent_name.asText(),
                                     value = Value(backupAgentName),
                                 )
                             },
                             Element.Item(
                                 name = "flags",
-                                title = LocalizedString(R.string.packages_application_info_flags),
+                                title = R.string.packages_application_info_flags.asText(),
                                 value = Value.Bitmask(
                                     value = flags,
                                     valueToStringResId = @Suppress("DEPRECATION") mapOf(
@@ -408,7 +408,7 @@ class PackagesModule(context: Context) : Module {
                                 ?.let { requiresSmallestWidthDp ->
                                     Element.Item(
                                         name = "requires_smallest_width_dp",
-                                        title = LocalizedString(R.string.packages_application_info_requires_smallest_width_dp),
+                                        title = R.string.packages_application_info_requires_smallest_width_dp.asText(),
                                         value = Value(requiresSmallestWidthDp),
                                     )
                                 },
@@ -416,37 +416,37 @@ class PackagesModule(context: Context) : Module {
                                 ?.let { compatibleWidthLimitDp ->
                                     Element.Item(
                                         name = "compatible_width_limit_dp",
-                                        title = LocalizedString(R.string.packages_application_info_compatible_width_limit_dp),
+                                        title = R.string.packages_application_info_compatible_width_limit_dp.asText(),
                                         value = Value(compatibleWidthLimitDp),
                                     )
                                 },
                             largestWidthLimitDp.takeIf { it != 0 }?.let {
                                 Element.Item(
                                     name = "largest_width_limit_dp",
-                                    title = LocalizedString(R.string.packages_application_info_largest_width_limit_dp),
+                                    title = R.string.packages_application_info_largest_width_limit_dp.asText(),
                                     value = Value(largestWidthLimitDp),
                                 )
                             },
                             Element.Item(
                                 name = "storage_uuid",
-                                title = LocalizedString(R.string.packages_application_info_storage_uuid),
+                                title = R.string.packages_application_info_storage_uuid.asText(),
                                 value = Value(storageUuid.toString()),
                             ),
                             Element.Item(
                                 name = "source_dir",
-                                title = LocalizedString(R.string.packages_application_info_source_dir),
+                                title = R.string.packages_application_info_source_dir.asText(),
                                 value = Value(sourceDir),
                             ),
                             Element.Item(
                                 name = "public_source_dir",
-                                title = LocalizedString(R.string.packages_application_info_public_source_dir),
+                                title = R.string.packages_application_info_public_source_dir.asText(),
                                 value = Value(publicSourceDir),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                 splitNames?.let { splitNames ->
                                     Element.Item(
                                         name = "split_names",
-                                        title = LocalizedString(R.string.packages_application_info_split_names),
+                                        title = R.string.packages_application_info_split_names.asText(),
                                         value = Value(splitNames),
                                     )
                                 }
@@ -456,64 +456,62 @@ class PackagesModule(context: Context) : Module {
                             splitSourceDirs?.let { splitSourceDirs ->
                                 Element.Item(
                                     name = "split_source_dirs",
-                                    title = LocalizedString(R.string.packages_application_info_split_source_dirs),
+                                    title = R.string.packages_application_info_split_source_dirs.asText(),
                                     value = Value(splitSourceDirs),
                                 )
                             },
                             splitPublicSourceDirs?.let { splitPublicSourceDirs ->
                                 Element.Item(
                                     name = "split_public_source_dirs",
-                                    title = LocalizedString(R.string.packages_application_info_split_public_source_dirs),
+                                    title = R.string.packages_application_info_split_public_source_dirs.asText(),
                                     value = Value(splitPublicSourceDirs),
                                 )
                             },
                             sharedLibraryFiles?.let { sharedLibraryFiles ->
                                 Element.Item(
                                     name = "shared_library_files",
-                                    title = LocalizedString(R.string.packages_application_info_shared_library_files),
+                                    title = R.string.packages_application_info_shared_library_files.asText(),
                                     value = Value(sharedLibraryFiles),
                                 )
                             },
                             Element.Item(
                                 name = "data_dir",
-                                title = LocalizedString(R.string.packages_application_info_data_dir),
+                                title = R.string.packages_application_info_data_dir.asText(),
                                 value = Value(dataDir),
                             ),
                             deviceProtectedDataDir?.let { deviceProtectedDataDir ->
                                 Element.Item(
                                     name = "device_protected_data_dir",
-                                    title = LocalizedString(
-                                        R.string.packages_application_info_device_protected_data_dir
-                                    ),
+                                    title = R.string.packages_application_info_device_protected_data_dir.asText(),
                                     value = Value(deviceProtectedDataDir),
                                 )
                             },
                             nativeLibraryDir?.let { nativeLibraryDir ->
                                 Element.Item(
                                     name = "native_library_dir",
-                                    title = LocalizedString(R.string.packages_application_info_native_library_dir),
+                                    title = R.string.packages_application_info_native_library_dir.asText(),
                                     value = Value(nativeLibraryDir),
                                 )
                             },
                             Element.Item(
                                 name = "uid",
-                                title = LocalizedString(R.string.packages_application_info_uid),
+                                title = R.string.packages_application_info_uid.asText(),
                                 value = Value(uid),
                             ),
                             Element.Item(
                                 name = "min_sdk_version",
-                                title = LocalizedString(R.string.packages_application_info_min_sdk_version),
+                                title = R.string.packages_application_info_min_sdk_version.asText(),
                                 value = Value(minSdkVersion),
                             ),
                             Element.Item(
                                 name = "target_sdk_version",
-                                title = LocalizedString(R.string.packages_application_info_target_sdk_version),
+                                title = R.string.packages_application_info_target_sdk_version.asText(),
                                 value = Value(targetSdkVersion),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 Element.Item(
                                     name = "compile_sdk_version",
-                                    title = LocalizedString(R.string.packages_application_info_compile_sdk_version),
+                                    title = R.string.packages_application_info_compile_sdk_version.asText(),
                                     value = Value(compileSdkVersion),
                                 )
                             } else {
@@ -523,7 +521,7 @@ class PackagesModule(context: Context) : Module {
                                 compileSdkVersionCodename?.let { compileSdkVersionCodename ->
                                     Element.Item(
                                         name = "compile_sdk_version_codename",
-                                        title = LocalizedString(R.string.packages_application_info_compile_sdk_version_codename),
+                                        title = R.string.packages_application_info_compile_sdk_version_codename.asText(),
                                         value = Value(compileSdkVersionCodename),
                                     )
                                 }
@@ -532,14 +530,14 @@ class PackagesModule(context: Context) : Module {
                             },
                             Element.Item(
                                 name = "enabled",
-                                title = LocalizedString(R.string.packages_application_info_enabled),
+                                title = R.string.packages_application_info_enabled.asText(),
                                 value = Value(enabled),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                                 appComponentFactory?.let { appComponentFactory ->
                                     Element.Item(
                                         name = "app_component_factory",
-                                        title = LocalizedString(R.string.packages_application_info_app_component_factory),
+                                        title = R.string.packages_application_info_app_component_factory.asText(),
                                         value = Value(appComponentFactory),
                                     )
                                 }
@@ -549,7 +547,7 @@ class PackagesModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                 Element.Item(
                                     name = "category",
-                                    title = LocalizedString(R.string.packages_application_info_category),
+                                    title = R.string.packages_application_info_category.asText(),
                                     value = Value.Number(
                                         value = category,
                                         valueToStringResId = buildMap(
@@ -578,7 +576,7 @@ class PackagesModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 Element.Item(
                                     name = "request_raw_external_storage_access",
-                                    title = LocalizedString(R.string.packages_application_info_request_raw_external_storage_access),
+                                    title = R.string.packages_application_info_request_raw_external_storage_access.asText(),
                                     value = Value(
                                         value = requestRawExternalStorageAccess,
                                         valueToStringResId = mapOf(
@@ -621,12 +619,11 @@ class PackagesModule(context: Context) : Module {
         ) = applicationInfo?.let { applicationInfo ->
             when (applicationInfo.labelRes) {
                 0 -> null
-                else -> LocalizedString(applicationInfo.loadLabel(packageManager).toString())
+                else -> applicationInfo.loadLabel(packageManager).asText()
             }
-        } ?: LocalizedString(dev.sebaubuntu.athena.core.R.string.unknown)
+        } ?: dev.sebaubuntu.athena.core.R.string.unknown.asText()
 
-        private fun FeatureInfo.getNameLocalizedString() = name?.let(
-            LocalizedString.Companion::invoke
-        ) ?: LocalizedString(R.string.packages_feature_required_gles_version)
+        private fun FeatureInfo.getNameLocalizedString() =
+            name?.asText() ?: R.string.packages_feature_required_gles_version.asText()
     }
 }

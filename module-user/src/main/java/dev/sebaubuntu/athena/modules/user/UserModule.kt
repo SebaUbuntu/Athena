@@ -12,11 +12,11 @@ import android.os.UserManager
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -33,9 +33,9 @@ class UserModule(context: Context) : Module {
 
     override val id = "user"
 
-    override val name = LocalizedString(R.string.section_user_name)
+    override val name = R.string.section_user_name.asText()
 
-    override val description = LocalizedString(R.string.section_user_description)
+    override val description = R.string.section_user_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_supervised_user_circle.asImage()
 
@@ -49,17 +49,17 @@ class UserModule(context: Context) : Module {
                 elements = listOf(
                     Element.Card(
                         name = "current_user",
-                        title = LocalizedString(R.string.current_user),
+                        title = R.string.current_user.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "user_id",
-                                title = LocalizedString(R.string.user_id),
+                                title = R.string.user_id.asText(),
                                 value = Value(userHandle.toString()),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                                 Element.Item(
                                     name = "is_admin_user",
-                                    title = LocalizedString(R.string.is_admin_user),
+                                    title = R.string.is_admin_user.asText(),
                                     value = Value(userManager.isAdminUser),
                                 )
                             } else {
@@ -68,7 +68,7 @@ class UserModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
                                 Element.Item(
                                     name = "is_demo_user",
-                                    title = LocalizedString(R.string.is_demo_user),
+                                    title = R.string.is_demo_user.asText(),
                                     value = Value(userManager.isDemoUser),
                                 )
                             } else {
@@ -77,7 +77,7 @@ class UserModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 Element.Item(
                                     name = "is_managed_profile_user",
-                                    title = LocalizedString(R.string.is_managed_profile_user),
+                                    title = R.string.is_managed_profile_user.asText(),
                                     value = Value(userManager.isManagedProfile),
                                 )
                             } else {
@@ -86,7 +86,7 @@ class UserModule(context: Context) : Module {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 Element.Item(
                                     name = "is_profile",
-                                    title = LocalizedString(R.string.is_profile),
+                                    title = R.string.is_profile.asText(),
                                     value = Value(userManager.isProfile),
                                 )
                             } else {
@@ -94,18 +94,18 @@ class UserModule(context: Context) : Module {
                             },
                             Element.Item(
                                 name = "is_system_user",
-                                title = LocalizedString(R.string.is_system_user),
+                                title = R.string.is_system_user.asText(),
                                 value = Value(userManager.isSystemUser),
                             ),
                             Element.Item(
                                 name = "is_user_a_goat",
-                                title = LocalizedString(R.string.is_user_a_goat),
+                                title = R.string.is_user_a_goat.asText(),
                                 value = Value(userManager.isUserAGoat),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                 Element.Item(
                                     name = "is_user_foreground",
-                                    title = LocalizedString(R.string.is_user_foreground),
+                                    title = R.string.is_user_foreground.asText(),
                                     value = Value(userManager.isUserForeground),
                                 )
                             } else {
@@ -113,22 +113,22 @@ class UserModule(context: Context) : Module {
                             },
                             Element.Item(
                                 name = "is_user_unlocked",
-                                title = LocalizedString(R.string.is_user_unlocked),
+                                title = R.string.is_user_unlocked.asText(),
                                 value = Value(userManager.isUserUnlocked),
                             ),
                             Element.Item(
                                 name = "user_serial_number",
-                                title = LocalizedString(R.string.user_serial_number),
+                                title = R.string.user_serial_number.asText(),
                                 value = Value(userManager.getSerialNumberForUser(userHandle)),
                             ),
                             Element.Item(
                                 name = "quiet_mode_enabled",
-                                title = LocalizedString(R.string.quiet_mode_enabled),
+                                title = R.string.quiet_mode_enabled.asText(),
                                 value = Value(userManager.isQuietModeEnabled(userHandle)),
                             ),
                             Element.Item(
                                 name = "user_creation_time",
-                                title = LocalizedString(R.string.user_creation_time),
+                                title = R.string.user_creation_time.asText(),
                                 value = Value(
                                     Date(userManager.getUserCreationTime(userHandle))
                                 ),

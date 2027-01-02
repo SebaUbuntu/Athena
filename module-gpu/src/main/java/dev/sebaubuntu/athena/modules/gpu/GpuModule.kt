@@ -9,11 +9,11 @@ import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.gpu.models.EglInformation
 import dev.sebaubuntu.athena.modules.gpu.models.GlInformation
@@ -32,9 +32,9 @@ class GpuModule : Module {
 
     override val id = "gpu"
 
-    override val name = LocalizedString(R.string.section_gpu_name)
+    override val name = R.string.section_gpu_name.asText()
 
-    override val description = LocalizedString(R.string.section_gpu_description)
+    override val description = R.string.section_gpu_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_display_settings.asImage()
 
@@ -71,11 +71,11 @@ class GpuModule : Module {
 
     private fun VkPhysicalDevice.getCard(index: Int) = Element.Card(
         name = "vulkan_${index}",
-        title = LocalizedString(R.string.gpu_vulkan_device, index),
+        title = R.string.gpu_vulkan_device.asText(index),
         elements = listOfNotNull(
             Element.Item(
                 name = "api_version",
-                title = LocalizedString(R.string.gpu_vulkan_api_version),
+                title = R.string.gpu_vulkan_api_version.asText(),
                 value = Value(
                     "${apiVersion.version}",
                     R.string.gpu_vulkan_api_version_format,
@@ -87,18 +87,18 @@ class GpuModule : Module {
             ),
             Element.Item(
                 name = "driver_version",
-                title = LocalizedString(R.string.gpu_vulkan_driver_version),
+                title = R.string.gpu_vulkan_driver_version.asText(),
                 value = Value(driverVersion),
             ),
             Element.Item(
                 name = "vendor_id",
-                title = LocalizedString(R.string.gpu_vulkan_vendor_id),
+                title = R.string.gpu_vulkan_vendor_id.asText(),
                 value = Value(vendorId),
             ),
             registeredVendorId?.let {
                 Element.Item(
                     name = "registered_vendor_id",
-                    title = LocalizedString(R.string.gpu_vulkan_registered_vendor_id),
+                    title = R.string.gpu_vulkan_registered_vendor_id.asText(),
                     value = Value(
                         it,
                         vkVendorIdToStringResId,
@@ -107,12 +107,12 @@ class GpuModule : Module {
             },
             Element.Item(
                 name = "device_id",
-                title = LocalizedString(R.string.gpu_vulkan_device_id),
+                title = R.string.gpu_vulkan_device_id.asText(),
                 value = Value(deviceId),
             ),
             Element.Item(
                 name = "device_type",
-                title = LocalizedString(R.string.gpu_vulkan_device_type),
+                title = R.string.gpu_vulkan_device_type.asText(),
                 value = Value(
                     deviceType,
                     vkPhysicalDeviceTypeToStringResId,
@@ -120,7 +120,7 @@ class GpuModule : Module {
             ),
             Element.Item(
                 name = "device_name",
-                title = LocalizedString(R.string.gpu_vulkan_device_name),
+                title = R.string.gpu_vulkan_device_name.asText(),
                 value = Value(deviceName),
             ),
         ),
@@ -128,33 +128,33 @@ class GpuModule : Module {
 
     private fun EglInformation.getCard() = Element.Card(
         name = "egl",
-        title = LocalizedString(R.string.gpu_egl),
+        title = R.string.gpu_egl.asText(),
         elements = listOfNotNull(
             eglVendor?.let { vendor ->
                 Element.Item(
                     name = "vendor",
-                    title = LocalizedString(R.string.gpu_egl_vendor),
+                    title = R.string.gpu_egl_vendor.asText(),
                     value = Value(vendor),
                 )
             },
             eglVersion?.let { version ->
                 Element.Item(
                     name = "version",
-                    title = LocalizedString(R.string.gpu_egl_version),
+                    title = R.string.gpu_egl_version.asText(),
                     value = Value(version),
                 )
             },
             eglExtensions?.let { extensions ->
                 Element.Item(
                     name = "extensions",
-                    title = LocalizedString(R.string.gpu_egl_extensions),
+                    title = R.string.gpu_egl_extensions.asText(),
                     value = Value(extensions.toTypedArray()),
                 )
             },
             eglClientApi?.let { clientApi ->
                 Element.Item(
                     name = "client_api",
-                    title = LocalizedString(R.string.gpu_egl_client_api),
+                    title = R.string.gpu_egl_client_api.asText(),
                     value = Value(clientApi.toTypedArray()),
                 )
             },
@@ -163,33 +163,33 @@ class GpuModule : Module {
 
     private fun GlInformation.getCard() = Element.Card(
         name = "opengl",
-        title = LocalizedString(R.string.gpu_opengl),
+        title = R.string.gpu_opengl.asText(),
         elements = listOfNotNull(
             glVendor?.let { glVendor ->
                 Element.Item(
                     name = "vendor",
-                    title = LocalizedString(R.string.gpu_opengl_vendor),
+                    title = R.string.gpu_opengl_vendor.asText(),
                     value = Value(glVendor),
                 )
             },
             glRenderer?.let { glRenderer ->
                 Element.Item(
                     name = "renderer",
-                    title = LocalizedString(R.string.gpu_opengl_renderer),
+                    title = R.string.gpu_opengl_renderer.asText(),
                     value = Value(glRenderer),
                 )
             },
             glVersion?.let { glVersion ->
                 Element.Item(
                     name = "version",
-                    title = LocalizedString(R.string.gpu_opengl_version),
+                    title = R.string.gpu_opengl_version.asText(),
                     value = Value(glVersion),
                 )
             },
             glExtensions?.let { glExtensions ->
                 Element.Item(
                     name = "extensions",
-                    title = LocalizedString(R.string.gpu_opengl_extensions),
+                    title = R.string.gpu_opengl_extensions.asText(),
                     value = Value(glExtensions),
                 )
             },

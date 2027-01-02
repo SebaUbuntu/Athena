@@ -32,12 +32,12 @@ interface Module {
     /**
      * The name of the module.
      */
-    val name: LocalizedString
+    val name: Text
 
     /**
      * The description of the module.
      */
-    val description: LocalizedString
+    val description: Text
 
     /**
      * The drawable resource ID of the module.

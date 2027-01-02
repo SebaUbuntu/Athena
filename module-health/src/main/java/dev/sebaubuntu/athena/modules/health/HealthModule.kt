@@ -15,11 +15,11 @@ import dev.sebaubuntu.athena.core.ext.getStringOrDefault
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.health.ext.batteryStatusFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -33,9 +33,9 @@ class HealthModule(private val context: Context) : Module {
 
     override val id = "health"
 
-    override val name = LocalizedString(R.string.section_health_name)
+    override val name = R.string.section_health_name.asText()
 
-    override val description = LocalizedString(R.string.section_health_description)
+    override val description = R.string.section_health_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_battery_profile.asImage()
 
@@ -52,19 +52,19 @@ class HealthModule(private val context: Context) : Module {
                 elements = listOf(
                     Element.Card(
                         name = "battery",
-                        title = LocalizedString(R.string.health_battery),
+                        title = R.string.health_battery.asText(),
                         elements = listOfNotNull(
                             extras?.getBooleanOrNull(BatteryManager.EXTRA_PRESENT)?.let {
                                 Element.Item(
                                     name = "present",
-                                    title = LocalizedString(R.string.health_battery_present),
+                                    title = R.string.health_battery_present.asText(),
                                     value = Value(it),
                                 )
                             },
                             extras?.getStringOrDefault(BatteryManager.EXTRA_TECHNOLOGY)?.let {
                                 Element.Item(
                                     name = "technology",
-                                    title = LocalizedString(R.string.health_battery_technology),
+                                    title = R.string.health_battery_technology.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -72,7 +72,7 @@ class HealthModule(private val context: Context) : Module {
                                 extras?.getIntOrNull(BatteryManager.EXTRA_CYCLE_COUNT)?.let {
                                     Element.Item(
                                         name = "cycle_count",
-                                        title = LocalizedString(R.string.health_battery_cycle_count),
+                                        title = R.string.health_battery_cycle_count.asText(),
                                         value = Value(it),
                                     )
                                 }
@@ -82,7 +82,7 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrNull(BatteryManager.EXTRA_STATUS)?.let {
                                 Element.Item(
                                     name = "status",
-                                    title = LocalizedString(R.string.health_battery_status),
+                                    title = R.string.health_battery_status.asText(),
                                     value = Value(
                                         it,
                                         batteryStatusToStringResId,
@@ -92,7 +92,7 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrNull(BatteryManager.EXTRA_PLUGGED)?.let {
                                 Element.Item(
                                     name = "plugged",
-                                    title = LocalizedString(R.string.health_battery_plugged),
+                                    title = R.string.health_battery_plugged.asText(),
                                     value = Value(
                                         it,
                                         batteryPluggedToStringResId,
@@ -104,7 +104,7 @@ class HealthModule(private val context: Context) : Module {
                                     ?.let {
                                         Element.Item(
                                             name = "charging_status",
-                                            title = LocalizedString(R.string.health_battery_charging_status),
+                                            title = R.string.health_battery_charging_status.asText(),
                                             value = Value(
                                                 it,
                                                 batteryChargingStateToStringResId,
@@ -117,7 +117,7 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrDefault(BatteryManager.EXTRA_HEALTH, 0)?.let {
                                 Element.Item(
                                     name = "health",
-                                    title = LocalizedString(R.string.health_battery_health),
+                                    title = R.string.health_battery_health.asText(),
                                     value = Value(
                                         it,
                                         batteryHealthToStringResId,
@@ -127,14 +127,14 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrDefault(BatteryManager.EXTRA_LEVEL, 0)?.let {
                                 Element.Item(
                                     name = "level",
-                                    title = LocalizedString(R.string.health_battery_level),
+                                    title = R.string.health_battery_level.asText(),
                                     value = Value(it),
                                 )
                             },
                             extras?.getIntOrDefault(BatteryManager.EXTRA_SCALE, 0)?.let {
                                 Element.Item(
                                     name = "scale",
-                                    title = LocalizedString(R.string.health_battery_scale),
+                                    title = R.string.health_battery_scale.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -142,7 +142,7 @@ class HealthModule(private val context: Context) : Module {
                                 extras?.getBooleanOrNull(BatteryManager.EXTRA_BATTERY_LOW)?.let {
                                     Element.Item(
                                         name = "battery_low",
-                                        title = LocalizedString(R.string.health_battery_battery_low),
+                                        title = R.string.health_battery_battery_low.asText(),
                                         value = Value(it),
                                     )
                                 }
@@ -152,7 +152,7 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrNull(BatteryManager.EXTRA_TEMPERATURE)?.let {
                                 Element.Item(
                                     name = "temperature",
-                                    title = LocalizedString(R.string.health_battery_temperature),
+                                    title = R.string.health_battery_temperature.asText(),
                                     value = Value(
                                         "$it",
                                         R.string.health_battery_temperature_format,
@@ -163,7 +163,7 @@ class HealthModule(private val context: Context) : Module {
                             extras?.getIntOrNull(BatteryManager.EXTRA_VOLTAGE)?.let {
                                 Element.Item(
                                     name = "voltage",
-                                    title = LocalizedString(R.string.health_battery_voltage),
+                                    title = R.string.health_battery_voltage.asText(),
                                     value = Value(
                                         "$it",
                                         R.string.health_battery_voltage_format,

@@ -7,10 +7,10 @@ package dev.sebaubuntu.athena.ext
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import dev.sebaubuntu.athena.core.models.LocalizedString
+import dev.sebaubuntu.athena.core.models.Text
 
 /**
- * @see LocalizedString.getString
+ * @see Text.getString
  */
 @Composable
-fun LocalizedString.getString() = getString(LocalContext.current)
+fun Text.getString() = getString(LocalContext.current)

@@ -9,14 +9,14 @@ sealed interface Screen : Resource {
     /**
      * The main title of the screen.
      */
-    val title: LocalizedString
+    val title: Text
 
     /**
      * A screen of a list of items.
      */
     data class ItemListScreen(
         override val identifier: Resource.Identifier,
-        override val title: LocalizedString,
+        override val title: Text,
         val elements: List<Element.Item>,
     ) : Screen
 
@@ -25,7 +25,7 @@ sealed interface Screen : Resource {
      */
     data class CardListScreen(
         override val identifier: Resource.Identifier,
-        override val title: LocalizedString,
+        override val title: Text,
         val elements: List<Element.Card>,
     ) : Screen
 
@@ -34,7 +34,7 @@ sealed interface Screen : Resource {
      */
     data class DialogScreen(
         override val identifier: Resource.Identifier,
-        override val title: LocalizedString,
+        override val title: Text,
         val elements: List<Element.Item>,
     ) : Screen
 }

@@ -9,11 +9,11 @@ import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.systemproperties.utils.SystemProperties
 import kotlinx.coroutines.flow.asFlow
@@ -26,9 +26,9 @@ class ServicesModule : Module {
 
     override val id = "services"
 
-    override val name = LocalizedString(R.string.section_services_name)
+    override val name = R.string.section_services_name.asText()
 
-    override val description = LocalizedString(R.string.section_services_description)
+    override val description = R.string.section_services_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_settings_account_box.asImage()
 
@@ -49,7 +49,7 @@ class ServicesModule : Module {
                 elements = services.map {
                     Element.Item(
                         name = it.first,
-                        title = LocalizedString(it.first),
+                        title = it.first.asText(),
                         value = Value(it.second),
                     )
                 },

@@ -11,11 +11,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -29,9 +29,9 @@ class DeviceModule(context: Context) : Module {
 
     override val id = "device"
 
-    override val name = LocalizedString(R.string.section_device_name)
+    override val name = R.string.section_device_name.asText()
 
-    override val description = LocalizedString(R.string.section_device_description)
+    override val description = R.string.section_device_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_perm_device_information.asImage()
 
@@ -45,41 +45,41 @@ class DeviceModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOf(
                             Element.Item(
                                 name = "device",
-                                title = LocalizedString(R.string.device_device),
+                                title = R.string.device_device.asText(),
                                 value = Value(Build.DEVICE),
                             ),
                             Element.Item(
                                 name = "brand",
-                                title = LocalizedString(R.string.device_brand),
+                                title = R.string.device_brand.asText(),
                                 value = Value(Build.BRAND),
                             ),
                             Element.Item(
                                 name = "model",
-                                title = LocalizedString(R.string.device_model),
+                                title = R.string.device_model.asText(),
                                 value = Value(Build.MODEL),
                             ),
                             Element.Item(
                                 name = "manufacturer",
-                                title = LocalizedString(R.string.device_manufacturer),
+                                title = R.string.device_manufacturer.asText(),
                                 value = Value(Build.MANUFACTURER),
                             ),
                             Element.Item(
                                 name = "product_name",
-                                title = LocalizedString(R.string.device_product_name),
+                                title = R.string.device_product_name.asText(),
                                 value = Value(Build.PRODUCT),
                             ),
                             Element.Item(
                                 name = "hardware_name",
-                                title = LocalizedString(R.string.device_hardware_name),
+                                title = R.string.device_hardware_name.asText(),
                                 value = Value(Build.HARDWARE),
                             ),
                             Element.Item(
                                 name = "board_name",
-                                title = LocalizedString(R.string.device_board_name),
+                                title = R.string.device_board_name.asText(),
                                 value = Value(Build.BOARD),
                             ),
                         ),
@@ -87,16 +87,16 @@ class DeviceModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         Element.Card(
                             name = "sku",
-                            title = LocalizedString(R.string.device_sku),
+                            title = R.string.device_sku.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "hardware_sku",
-                                    title = LocalizedString(R.string.device_hardware_sku),
+                                    title = R.string.device_hardware_sku.asText(),
                                     value = Value(Build.SKU),
                                 ),
                                 Element.Item(
                                     name = "odm_sku",
-                                    title = LocalizedString(R.string.device_odm_sku),
+                                    title = R.string.device_odm_sku.asText(),
                                     value = Value(Build.ODM_SKU),
                                 ),
                             ),
@@ -107,16 +107,16 @@ class DeviceModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         Element.Card(
                             name = "soc",
-                            title = LocalizedString(R.string.device_soc),
+                            title = R.string.device_soc.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "manufacturer",
-                                    title = LocalizedString(R.string.device_soc_manufacturer),
+                                    title = R.string.device_soc_manufacturer.asText(),
                                     value = Value(Build.SOC_MANUFACTURER),
                                 ),
                                 Element.Item(
                                     name = "model",
-                                    title = LocalizedString(R.string.device_soc_model),
+                                    title = R.string.device_soc_model.asText(),
                                     value = Value(Build.SOC_MODEL),
                                 ),
                             ),
@@ -129,17 +129,17 @@ class DeviceModule(context: Context) : Module {
                     }.let { memoryInfo ->
                         Element.Card(
                             name = "ram",
-                            title = LocalizedString(R.string.device_ram),
+                            title = R.string.device_ram.asText(),
                             elements = listOfNotNull(
                                 Element.Item(
                                     name = "total_memory",
-                                    title = LocalizedString(R.string.device_ram_total_memory),
+                                    title = R.string.device_ram_total_memory.asText(),
                                     value = Value.Bytes(memoryInfo.totalMem),
                                 ),
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                                     Element.Item(
                                         name = "advertised_memory",
-                                        title = LocalizedString(R.string.device_ram_advertised_memory),
+                                        title = R.string.device_ram_advertised_memory.asText(),
                                         value = Value.Bytes(memoryInfo.advertisedMem),
                                     )
                                 } else {
@@ -147,17 +147,17 @@ class DeviceModule(context: Context) : Module {
                                 },
                                 Element.Item(
                                     name = "available_memory",
-                                    title = LocalizedString(R.string.device_ram_available_memory),
+                                    title = R.string.device_ram_available_memory.asText(),
                                     value = Value.Bytes(memoryInfo.availMem),
                                 ),
                                 Element.Item(
                                     name = "low_memory_threshold",
-                                    title = LocalizedString(R.string.device_ram_low_memory_threshold),
+                                    title = R.string.device_ram_low_memory_threshold.asText(),
                                     value = Value.Bytes(memoryInfo.threshold),
                                 ),
                                 Element.Item(
                                     name = "currently_on_low_memory",
-                                    title = LocalizedString(R.string.device_ram_currently_on_low_memory),
+                                    title = R.string.device_ram_currently_on_low_memory.asText(),
                                     value = Value(memoryInfo.lowMemory),
                                 ),
                             ),

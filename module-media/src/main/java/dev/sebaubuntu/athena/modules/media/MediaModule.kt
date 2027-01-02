@@ -12,11 +12,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -28,9 +28,9 @@ class MediaModule : Module {
 
     override val id = "media"
 
-    override val name = LocalizedString(R.string.section_media_name)
+    override val name = R.string.section_media_name.asText()
 
-    override val description = LocalizedString(R.string.section_media_description)
+    override val description = R.string.section_media_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings.asImage()
 
@@ -44,7 +44,7 @@ class MediaModule : Module {
                 elements = getAllCodecs().map { mediaCodecInfo ->
                     Element.Item(
                         name = mediaCodecInfo.name,
-                        title = LocalizedString(mediaCodecInfo.name),
+                        title = mediaCodecInfo.name.asText(),
                         navigateTo = identifier / mediaCodecInfo.name,
                         image = dev.sebaubuntu.athena.core.R.drawable.ic_video_settings
                             .asImage(),
@@ -67,21 +67,21 @@ class MediaModule : Module {
                 val screen = mediaCodecInfo?.let { mediaCodecInfo ->
                     Screen.CardListScreen(
                         identifier = identifier,
-                        title = LocalizedString(mediaCodecInfo.name),
+                        title = mediaCodecInfo.name.asText(),
                         elements = listOfNotNull(
                             Element.Card(
                                 name = "general",
-                                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                 elements = listOfNotNull(
                                     Element.Item(
                                         name = "name",
-                                        title = LocalizedString(R.string.media_codec_name),
+                                        title = R.string.media_codec_name.asText(),
                                         value = Value(mediaCodecInfo.name),
                                     ),
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                         Element.Item(
                                             name = "canonical_name",
-                                            title = LocalizedString(R.string.media_codec_canonical_name),
+                                            title = R.string.media_codec_canonical_name.asText(),
                                             value = Value(mediaCodecInfo.canonicalName),
                                         )
                                     } else {
@@ -89,13 +89,13 @@ class MediaModule : Module {
                                     },
                                     Element.Item(
                                         name = "is_encoder",
-                                        title = LocalizedString(R.string.media_codec_is_encoder),
+                                        title = R.string.media_codec_is_encoder.asText(),
                                         value = Value(mediaCodecInfo.isEncoder),
                                     ),
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                         Element.Item(
                                             name = "is_hardware_accelerated",
-                                            title = LocalizedString(R.string.media_codec_is_hardware_accelerated),
+                                            title = R.string.media_codec_is_hardware_accelerated.asText(),
                                             value = Value(mediaCodecInfo.isHardwareAccelerated),
                                         )
                                     } else {
@@ -104,7 +104,7 @@ class MediaModule : Module {
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                         Element.Item(
                                             name = "is_software_only",
-                                            title = LocalizedString(R.string.media_codec_is_software_only),
+                                            title = R.string.media_codec_is_software_only.asText(),
                                             value = Value(mediaCodecInfo.isSoftwareOnly),
                                         )
                                     } else {
@@ -113,7 +113,7 @@ class MediaModule : Module {
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                         Element.Item(
                                             name = "is_vendor",
-                                            title = LocalizedString(R.string.media_codec_is_vendor),
+                                            title = R.string.media_codec_is_vendor.asText(),
                                             value = Value(mediaCodecInfo.isVendor),
                                         )
                                     } else {
@@ -121,7 +121,7 @@ class MediaModule : Module {
                                     },
                                     Element.Item(
                                         name = "supported_types",
-                                        title = LocalizedString(R.string.media_codec_supported_types),
+                                        title = R.string.media_codec_supported_types.asText(),
                                         value = Value(mediaCodecInfo.supportedTypes),
                                     ),
                                 ),

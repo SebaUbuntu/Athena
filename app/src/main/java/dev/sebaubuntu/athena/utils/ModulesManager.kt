@@ -9,11 +9,11 @@ import android.content.Context
 import dev.sebaubuntu.athena.R
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -44,7 +44,7 @@ class ModulesManager(context: Context) {
     private val rootScreen by lazy {
         Screen.ItemListScreen(
             identifier = Resource.Identifier.ROOT,
-            title = LocalizedString(R.string.app_name),
+            title = R.string.app_name.asText(),
             elements = modules.map { module ->
                 Element.Item(
                     name = module.id,

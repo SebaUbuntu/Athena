@@ -15,11 +15,11 @@ import androidx.annotation.StringRes
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -33,9 +33,9 @@ class WifiModule(context: Context) : Module {
 
     override val id = "wifi"
 
-    override val name = LocalizedString(R.string.section_wifi_name)
+    override val name = R.string.section_wifi_name.asText()
 
-    override val description = LocalizedString(R.string.section_wifi_description)
+    override val description = R.string.section_wifi_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_wifi.asImage()
 
@@ -53,11 +53,11 @@ class WifiModule(context: Context) : Module {
                     elements = listOfNotNull(
                         Element.Card(
                             name = "general",
-                            title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                            title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "enabled",
-                                    title = LocalizedString(R.string.wifi_enabled),
+                                    title = R.string.wifi_enabled.asText(),
                                     value = Value(wifiManager.isWifiEnabled),
                                 ),
                             ),
@@ -65,11 +65,11 @@ class WifiModule(context: Context) : Module {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                             Element.Card(
                                 name = "supported_standards",
-                                title = LocalizedString(R.string.wifi_supported_standards),
+                                title = R.string.wifi_supported_standards.asText(),
                                 elements = WifiStandard.all.map { wifiStandard ->
                                     Element.Item(
                                         name = wifiStandard.name,
-                                        title = LocalizedString(wifiStandard.resId),
+                                        title = wifiStandard.resId.asText(),
                                         value = Value(
                                             wifiManager.isWifiStandardSupported(wifiStandard.value)
                                         ),
@@ -81,11 +81,11 @@ class WifiModule(context: Context) : Module {
                         },
                         Element.Card(
                             name = "supported_bands",
-                            title = LocalizedString(R.string.wifi_supported_bands),
+                            title = R.string.wifi_supported_bands.asText(),
                             elements = WifiBand.all.map { wifiBand ->
                                 Element.Item(
                                     name = wifiBand.name,
-                                    title = LocalizedString(wifiBand.name),
+                                    title = wifiBand.name.asText(),
                                     value = Value(wifiBand.isSupportedGetter(wifiManager)),
                                 )
                             },

@@ -17,7 +17,7 @@ sealed interface Element {
      */
     data class Item(
         override val name: String,
-        override val title: LocalizedString,
+        override val title: Text,
         override val navigateTo: Resource.Identifier? = null,
         val image: Image? = null,
         val value: Value<*>? = null,
@@ -28,7 +28,7 @@ sealed interface Element {
      */
     data class Card(
         override val name: String,
-        override val title: LocalizedString,
+        override val title: Text,
         override val navigateTo: Resource.Identifier? = null,
         val elements: List<Item>,
     ) : Element
@@ -41,7 +41,7 @@ sealed interface Element {
     /**
      * The main title of the element.
      */
-    val title: LocalizedString
+    val title: Text
 
     /**
      * Whether clicking on this element should navigate to the specified [Resource.Identifier].

@@ -11,11 +11,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -28,9 +28,9 @@ class DrmModule : Module {
 
     override val id = "drm"
 
-    override val name = LocalizedString(R.string.section_drm_name)
+    override val name = R.string.section_drm_name.asText()
 
-    override val description = LocalizedString(R.string.section_drm_description)
+    override val description = R.string.section_drm_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv.asImage()
 
@@ -57,7 +57,7 @@ class DrmModule : Module {
                     val item = mediaDrm?.let { mediaDrm ->
                         Element.Item(
                             name = "$uuid",
-                            title = LocalizedString(name),
+                            title = name.asText(),
                             navigateTo = identifier / "$uuid",
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_live_tv
                                 .asImage(),
@@ -98,35 +98,35 @@ class DrmModule : Module {
                 val screen = mediaDrm?.let { mediaDrm ->
                     Screen.CardListScreen(
                         identifier = identifier,
-                        title = LocalizedString(name),
+                        title = name.asText(),
                         elements = listOf(
                             Element.Card(
                                 name = "general",
-                                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                 elements = listOfNotNull(
                                     Element.Item(
                                         name = "uuid",
-                                        title = LocalizedString(R.string.drm_uuid),
+                                        title = R.string.drm_uuid.asText(),
                                         value = Value(uuid.toString()),
                                     ),
                                     Element.Item(
                                         name = "vendor",
-                                        title = LocalizedString(R.string.drm_vendor),
+                                        title = R.string.drm_vendor.asText(),
                                         value = Value(mediaDrm.getPropertyString(MediaDrm.PROPERTY_VENDOR)),
                                     ),
                                     Element.Item(
                                         name = "version",
-                                        title = LocalizedString(R.string.drm_version),
+                                        title = R.string.drm_version.asText(),
                                         value = Value(mediaDrm.getPropertyString(MediaDrm.PROPERTY_VERSION)),
                                     ),
                                     Element.Item(
                                         name = "description",
-                                        title = LocalizedString(R.string.drm_description),
+                                        title = R.string.drm_description.asText(),
                                         value = Value(mediaDrm.getPropertyString(MediaDrm.PROPERTY_DESCRIPTION)),
                                     ),
                                     Element.Item(
                                         name = "algorithms",
-                                        title = LocalizedString(R.string.drm_algorithms),
+                                        title = R.string.drm_algorithms.asText(),
                                         value = Value(
                                             mediaDrm.getPropertyString(MediaDrm.PROPERTY_ALGORITHMS)
                                                 .takeIf { algorithms -> algorithms.isNotEmpty() }
@@ -139,7 +139,7 @@ class DrmModule : Module {
                                     }.getOrNull()?.let { deviceUniqueId ->
                                         Element.Item(
                                             name = "device_unique_id",
-                                            title = LocalizedString(R.string.drm_device_unique_id),
+                                            title = R.string.drm_device_unique_id.asText(),
                                             value = Value(deviceUniqueId.toHexString()),
                                         )
                                     },
@@ -150,7 +150,7 @@ class DrmModule : Module {
                                             }.getOrNull()?.let { openSessionCount ->
                                                 Element.Item(
                                                     name = "open_session_count",
-                                                    title = LocalizedString(R.string.drm_open_session_count),
+                                                    title = R.string.drm_open_session_count.asText(),
                                                     value = Value(openSessionCount),
                                                 )
                                             },
@@ -159,7 +159,7 @@ class DrmModule : Module {
                                             }.getOrNull()?.let { maxSessionCount ->
                                                 Element.Item(
                                                     name = "max_session_count",
-                                                    title = LocalizedString(R.string.drm_max_session_count),
+                                                    title = R.string.drm_max_session_count.asText(),
                                                     value = Value(maxSessionCount),
                                                 )
                                             },
@@ -168,7 +168,7 @@ class DrmModule : Module {
                                             }.getOrNull()?.let { connectedHdcpLevel ->
                                                 Element.Item(
                                                     name = "connected_hdcp_level",
-                                                    title = LocalizedString(R.string.drm_connected_hdcp_level),
+                                                    title = R.string.drm_connected_hdcp_level.asText(),
                                                     value = Value(connectedHdcpLevel),
                                                 )
                                             },
@@ -177,7 +177,7 @@ class DrmModule : Module {
                                             }.getOrNull()?.let { maxHdcpLevel ->
                                                 Element.Item(
                                                     name = "max_hdcp_level",
-                                                    title = LocalizedString(R.string.drm_max_hdcp_level),
+                                                    title = R.string.drm_max_hdcp_level.asText(),
                                                     value = Value(maxHdcpLevel),
                                                 )
                                             },
@@ -190,7 +190,7 @@ class DrmModule : Module {
                                     }.getOrNull()?.let { securityLevel ->
                                         Element.Item(
                                             name = "security_level",
-                                            title = LocalizedString(R.string.drm_security_level),
+                                            title = R.string.drm_security_level.asText(),
                                             value = Value(securityLevel),
                                         )
                                     },
@@ -199,7 +199,7 @@ class DrmModule : Module {
                                     }.getOrNull()?.let { systemId ->
                                         Element.Item(
                                             name = "system_id",
-                                            title = LocalizedString(R.string.drm_system_id),
+                                            title = R.string.drm_system_id.asText(),
                                             value = Value(systemId),
                                         )
                                     },

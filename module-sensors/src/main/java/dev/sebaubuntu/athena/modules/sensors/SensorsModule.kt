@@ -15,11 +15,11 @@ import androidx.annotation.RequiresApi
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.sensors.ext.sensorFlow
 import dev.sebaubuntu.athena.modules.sensors.ext.sensorType
@@ -40,9 +40,9 @@ class SensorsModule(context: Context) : Module {
 
     override val id = "sensors"
 
-    override val name = LocalizedString(R.string.section_sensors_name)
+    override val name = R.string.section_sensors_name.asText()
 
-    override val description = LocalizedString(R.string.section_sensors_description)
+    override val description = R.string.section_sensors_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_sensors.asImage()
 
@@ -63,16 +63,16 @@ class SensorsModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(R.string.section_sensors_name),
+                        title = R.string.section_sensors_name.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "sensors",
-                                title = LocalizedString(R.string.sensors),
+                                title = R.string.sensors.asText(),
                                 navigateTo = identifier / "sensors",
                             ),
                             Element.Item(
                                 name = "is_dynamic_sensor_discovery_supported",
-                                title = LocalizedString(R.string.sensors_is_dynamic_sensor_discovery_supported),
+                                title = R.string.sensors_is_dynamic_sensor_discovery_supported.asText(),
                                 value = Value(sensorManager.isDynamicSensorDiscoverySupported),
                             ),
                         )
@@ -87,7 +87,7 @@ class SensorsModule(context: Context) : Module {
             null -> sensorManager.sensorsFlow().mapLatest { sensors ->
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.sensors),
+                    title = R.string.sensors.asText(),
                     elements = sensors.sortedWith(
                         compareBy(
                             Sensor::getId,
@@ -97,7 +97,7 @@ class SensorsModule(context: Context) : Module {
                     ).map { sensor ->
                         Element.Item(
                             name = "${sensor.uniqueId}",
-                            title = LocalizedString(sensor.name),
+                            title = sensor.name.asText(),
                             navigateTo = identifier / "${sensor.uniqueId}",
                             image = sensor.sensorType?.drawableResId?.asImage()
                                 ?: dev.sebaubuntu.athena.core.R.drawable.ic_sensors.asImage(),
@@ -133,32 +133,32 @@ class SensorsModule(context: Context) : Module {
         identifier: Resource.Identifier,
     ) = Screen.CardListScreen(
         identifier = identifier,
-        title = LocalizedString(name),
+        title = name.asText(),
         elements = listOf(
             Element.Card(
                 name = "general",
-                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                 elements = listOfNotNull(
                     Element.Item(
                         name = "name",
-                        title = LocalizedString(R.string.sensor_name),
+                        title = R.string.sensor_name.asText(),
                         value = Value(name),
                     ),
                     id.takeIf { it > 0 }?.let {
                         Element.Item(
                             name = "id",
-                            title = LocalizedString(R.string.sensor_id),
+                            title = R.string.sensor_id.asText(),
                             value = Value(it),
                         )
                     },
                     Element.Item(
                         name = "string_type",
-                        title = LocalizedString(R.string.sensor_string_type),
+                        title = R.string.sensor_string_type.asText(),
                         value = Value(stringType),
                     ),
                     Element.Item(
                         name = "type",
-                        title = LocalizedString(R.string.sensor_type),
+                        title = R.string.sensor_type.asText(),
                         value = Value(
                             type,
                             SensorType.sensorTypeToStringResId,
@@ -166,57 +166,57 @@ class SensorsModule(context: Context) : Module {
                     ),
                     Element.Item(
                         name = "vendor",
-                        title = LocalizedString(R.string.sensor_vendor),
+                        title = R.string.sensor_vendor.asText(),
                         value = Value(vendor),
                     ),
                     Element.Item(
                         name = "version",
-                        title = LocalizedString(R.string.sensor_version),
+                        title = R.string.sensor_version.asText(),
                         value = Value(version),
                     ),
                     Element.Item(
                         name = "is_dynamic_sensor",
-                        title = LocalizedString(R.string.sensor_is_dynamic_sensor),
+                        title = R.string.sensor_is_dynamic_sensor.asText(),
                         value = Value(isDynamicSensor),
                     ),
                     Element.Item(
                         name = "is_wake_up_sensor",
-                        title = LocalizedString(R.string.sensor_is_wakeup_sensor),
+                        title = R.string.sensor_is_wakeup_sensor.asText(),
                         value = Value(isWakeUpSensor),
                     ),
                     Element.Item(
                         name = "fifo_max_event_count",
-                        title = LocalizedString(R.string.sensor_fifo_max_event_count),
+                        title = R.string.sensor_fifo_max_event_count.asText(),
                         value = Value(fifoMaxEventCount),
                     ),
                     Element.Item(
                         name = "fifo_reserved_event_count",
-                        title = LocalizedString(R.string.sensor_fifo_reserved_event_count),
+                        title = R.string.sensor_fifo_reserved_event_count.asText(),
                         value = Value(fifoReservedEventCount),
                     ),
                     Element.Item(
                         name = "min_delay",
-                        title = LocalizedString(R.string.sensor_min_delay),
+                        title = R.string.sensor_min_delay.asText(),
                         value = Value(minDelay),
                     ),
                     Element.Item(
                         name = "max_delay",
-                        title = LocalizedString(R.string.sensor_max_delay),
+                        title = R.string.sensor_max_delay.asText(),
                         value = Value(maxDelay),
                     ),
                     Element.Item(
                         name = "maximum_range",
-                        title = LocalizedString(R.string.sensor_maximum_range),
+                        title = R.string.sensor_maximum_range.asText(),
                         value = Value(maximumRange),
                     ),
                     Element.Item(
                         name = "power",
-                        title = LocalizedString(R.string.sensor_power),
+                        title = R.string.sensor_power.asText(),
                         value = Value(power),
                     ),
                     Element.Item(
                         name = "reporting_mode",
-                        title = LocalizedString(R.string.sensor_reporting_mode),
+                        title = R.string.sensor_reporting_mode.asText(),
                         value = Value(
                             reportingMode,
                             sensorReportingModeToStringResId,
@@ -224,18 +224,18 @@ class SensorsModule(context: Context) : Module {
                     ),
                     Element.Item(
                         name = "resolution",
-                        title = LocalizedString(R.string.sensor_resolution),
+                        title = R.string.sensor_resolution.asText(),
                         value = Value(resolution),
                     ),
                     Element.Item(
                         name = "is_additional_info_supported",
-                        title = LocalizedString(R.string.sensor_is_additional_info_supported),
+                        title = R.string.sensor_is_additional_info_supported.asText(),
                         value = Value(isAdditionalInfoSupported),
                     ),
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         Element.Item(
                             name = "highest_direct_report_rate_level",
-                            title = LocalizedString(R.string.sensor_highest_direct_report_rate_level),
+                            title = R.string.sensor_highest_direct_report_rate_level.asText(),
                             value = Value(
                                 highestDirectReportRateLevel,
                                 sensorDirectReportModeRatesToStringResId,

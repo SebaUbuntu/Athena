@@ -9,11 +9,11 @@ import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.systemproperties.utils.SystemProperties
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,9 +28,9 @@ class SystemPropertiesModule : Module {
 
     override val id = "system_properties"
 
-    override val name = LocalizedString(R.string.section_props_name)
+    override val name = R.string.section_props_name.asText()
 
-    override val description = LocalizedString(R.string.section_props_description)
+    override val description = R.string.section_props_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_build.asImage()
 
@@ -46,7 +46,7 @@ class SystemPropertiesModule : Module {
                     elements = props.map { prop ->
                         Element.Item(
                             name = prop.key,
-                            title = LocalizedString(prop.key),
+                            title = prop.key.asText(),
                             value = Value(prop.value),
                         )
                     }

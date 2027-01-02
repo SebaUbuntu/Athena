@@ -14,11 +14,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.camera.ext.cameraIdsFlow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,9 +37,9 @@ class CameraModule(context: Context) : Module {
 
     override val id = "camera"
 
-    override val name = LocalizedString(R.string.section_camera_name)
+    override val name = R.string.section_camera_name.asText()
 
-    override val description = LocalizedString(R.string.section_camera_description)
+    override val description = R.string.section_camera_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_camera.asImage()
 
@@ -63,10 +63,7 @@ class CameraModule(context: Context) : Module {
 
                         Element.Item(
                             name = cameraId,
-                            title = LocalizedString(
-                                R.string.camera_title,
-                                cameraId,
-                            ),
+                            title = R.string.camera_title.asText(cameraId),
                             navigateTo = identifier / cameraId,
                             image = dev.sebaubuntu.athena.core.R.drawable.ic_camera
                                 .asImage(),
@@ -117,18 +114,18 @@ class CameraModule(context: Context) : Module {
 
         return Screen.CardListScreen(
             identifier = identifier,
-            title = LocalizedString(R.string.camera_title, cameraId),
+            title = R.string.camera_title.asText(cameraId),
             elements = listOf(
                 Element.Card(
                     name = "general",
-                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                     elements = listOfNotNull(
                         cameraCharacteristics.get(
                             CameraCharacteristics.LENS_FACING
                         )?.let {
                             Element.Item(
                                 name = "facing",
-                                title = LocalizedString(R.string.camera_facing),
+                                title = R.string.camera_facing.asText(),
                                 value = Value(
                                     it,
                                     cameraFacingToStringResId,
@@ -140,7 +137,7 @@ class CameraModule(context: Context) : Module {
                         )?.let {
                             Element.Item(
                                 name = "pixel_array_size",
-                                title = LocalizedString(R.string.camera_pixel_array_size),
+                                title = R.string.camera_pixel_array_size.asText(),
                                 value = Value("$it"),
                             )
                         },
@@ -149,7 +146,7 @@ class CameraModule(context: Context) : Module {
                         )?.let {
                             Element.Item(
                                 name = "sensor_physical_size",
-                                title = LocalizedString(R.string.camera_sensor_physical_size),
+                                title = R.string.camera_sensor_physical_size.asText(),
                                 value = Value("$it"),
                             )
                         },
@@ -158,7 +155,7 @@ class CameraModule(context: Context) : Module {
                         )?.let {
                             Element.Item(
                                 name = "has_flash_unit",
-                                title = LocalizedString(R.string.camera_has_flash_unit),
+                                title = R.string.camera_has_flash_unit.asText(),
                                 value = Value(it),
                             )
                         },
@@ -167,7 +164,7 @@ class CameraModule(context: Context) : Module {
                         )?.let {
                             Element.Item(
                                 name = "available_apertures",
-                                title = LocalizedString(R.string.camera_available_apertures),
+                                title = R.string.camera_available_apertures.asText(),
                                 value = Value(it.toTypedArray()),
                             )
                         },
@@ -176,7 +173,7 @@ class CameraModule(context: Context) : Module {
                         )?.let {
                             Element.Item(
                                 name = "available_capabilities",
-                                title = LocalizedString(R.string.camera_available_capablities),
+                                title = R.string.camera_available_capablities.asText(),
                                 value = Value(
                                     it.toTypedArray(),
                                     cameraCapabilityToStringResId,

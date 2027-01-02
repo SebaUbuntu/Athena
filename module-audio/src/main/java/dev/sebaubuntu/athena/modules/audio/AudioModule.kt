@@ -12,11 +12,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -30,9 +30,9 @@ class AudioModule(context: Context) : Module {
 
     override val id = "audio"
 
-    override val name = LocalizedString(R.string.section_audio_name)
+    override val name = R.string.section_audio_name.asText()
 
-    override val description = LocalizedString(R.string.section_audio_description)
+    override val description = R.string.section_audio_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_audio.asImage()
 
@@ -46,11 +46,11 @@ class AudioModule(context: Context) : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             Element.Item(
                                 name = "current_mode",
-                                title = LocalizedString(R.string.audio_current_mode),
+                                title = R.string.audio_current_mode.asText(),
                                 value = Value(
                                     audioManager.mode,
                                     audioModeToStringResId,
@@ -58,13 +58,13 @@ class AudioModule(context: Context) : Module {
                             ),
                             Element.Item(
                                 name = "fixed_volume",
-                                title = LocalizedString(R.string.audio_fixed_volume),
+                                title = R.string.audio_fixed_volume.asText(),
                                 value = Value(audioManager.isVolumeFixed),
                             ),
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 Element.Item(
                                     name = "call_screening_mode_supported",
-                                    title = LocalizedString(R.string.audio_call_screening_mode_supported),
+                                    title = R.string.audio_call_screening_mode_supported.asText(),
                                     value = Value(audioManager.isCallScreeningModeSupported),
                                 )
                             } else {
@@ -72,7 +72,7 @@ class AudioModule(context: Context) : Module {
                             },
                             Element.Item(
                                 name = "devices",
-                                title = LocalizedString(R.string.audio_devices),
+                                title = R.string.audio_devices.asText(),
                                 navigateTo = identifier / "devices",
                             ),
                         ),
@@ -80,16 +80,16 @@ class AudioModule(context: Context) : Module {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2) {
                         Element.Card(
                             name = "spatializer",
-                            title = LocalizedString(R.string.audio_spatializer),
+                            title = R.string.audio_spatializer.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "available",
-                                    title = LocalizedString(R.string.audio_spatializer_available),
+                                    title = R.string.audio_spatializer_available.asText(),
                                     value = Value(audioManager.spatializer.isAvailable),
                                 ),
                                 Element.Item(
                                     name = "enabled",
-                                    title = LocalizedString(R.string.audio_spatializer_enabled),
+                                    title = R.string.audio_spatializer_enabled.asText(),
                                     value = Value(audioManager.spatializer.isEnabled),
                                 ),
                             ),
@@ -112,7 +112,7 @@ class AudioModule(context: Context) : Module {
 
                 val screen = Screen.ItemListScreen(
                     identifier = identifier,
-                    title = LocalizedString(R.string.audio_devices),
+                    title = R.string.audio_devices.asText(),
                     elements = devices.map {
                         val isSink = it.isSink
                         val isSource = it.isSource
@@ -158,22 +158,22 @@ class AudioModule(context: Context) : Module {
                             elements = listOf(
                                 Element.Card(
                                     name = "general",
-                                    title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                                    title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                                     elements = listOfNotNull(
                                         Element.Item(
                                             name = "id",
-                                            title = LocalizedString(R.string.audio_device_id),
+                                            title = R.string.audio_device_id.asText(),
                                             value = Value(it.id),
                                         ),
                                         Element.Item(
                                             name = "product_name",
-                                            title = LocalizedString(R.string.audio_device_product_name),
+                                            title = R.string.audio_device_product_name.asText(),
                                             value = Value(it.productName.toString()),
                                         ),
                                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                                             Element.Item(
                                                 name = "address",
-                                                title = LocalizedString(R.string.audio_device_address),
+                                                title = R.string.audio_device_address.asText(),
                                                 value = Value(it.address),
                                             )
                                         } else {
@@ -181,7 +181,7 @@ class AudioModule(context: Context) : Module {
                                         },
                                         Element.Item(
                                             name = "type",
-                                            title = LocalizedString(R.string.audio_device_type),
+                                            title = R.string.audio_device_type.asText(),
                                             value = Value(
                                                 value = it.type,
                                                 deviceTypeToStringRes,
@@ -189,7 +189,7 @@ class AudioModule(context: Context) : Module {
                                         ),
                                         Element.Item(
                                             name = "role",
-                                            title = LocalizedString(R.string.audio_device_role),
+                                            title = R.string.audio_device_role.asText(),
                                             value = Value(
                                                 value = when {
                                                     it.isSink && it.isSource -> 3
@@ -207,28 +207,28 @@ class AudioModule(context: Context) : Module {
                                         ),
                                         Element.Item(
                                             name = "channel_counts",
-                                            title = LocalizedString(R.string.audio_device_channel_counts),
+                                            title = R.string.audio_device_channel_counts.asText(),
                                             value = Value(it.channelCounts.toTypedArray()),
                                         ),
                                         Element.Item(
                                             name = "channel_masks",
-                                            title = LocalizedString(R.string.audio_device_channel_masks),
+                                            title = R.string.audio_device_channel_masks.asText(),
                                             value = Value(it.channelMasks.toTypedArray()),
                                         ),
                                         Element.Item(
                                             name = "channel_index_masks",
-                                            title = LocalizedString(R.string.audio_device_channel_index_masks),
+                                            title = R.string.audio_device_channel_index_masks.asText(),
                                             value = Value(it.channelIndexMasks.toTypedArray()),
                                         ),
                                         Element.Item(
                                             name = "sample_rates",
-                                            title = LocalizedString(R.string.audio_device_sample_rates),
+                                            title = R.string.audio_device_sample_rates.asText(),
                                             value = Value(it.sampleRates.toTypedArray()),
                                         ),
                                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                             Element.Item(
                                                 name = "audio_descriptors",
-                                                title = LocalizedString(R.string.audio_device_audio_descriptors),
+                                                title = R.string.audio_device_audio_descriptors.asText(),
                                                 value = Value(
                                                     it.audioDescriptors.map { audioDescriptor ->
                                                         audioDescriptor.standard
@@ -378,10 +378,9 @@ class AudioModule(context: Context) : Module {
             }
         }.toMap()
 
-        private fun AudioDeviceInfo.getDeviceTypeLocalizedString() =
-            deviceTypeToStringRes[type]?.let {
-                LocalizedString(it)
-            } ?: LocalizedString(R.string.audio_device_type_seriously_unknown, type)
+        private fun AudioDeviceInfo.getDeviceTypeLocalizedString() = deviceTypeToStringRes[
+            type
+        ]?.asText() ?: R.string.audio_device_type_seriously_unknown.asText(type)
 
         private fun AudioDeviceInfo.getDeviceTypeImage() = run {
             deviceTypeToDrawableRes[

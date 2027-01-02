@@ -13,11 +13,11 @@ import androidx.security.state.SecurityPatchState
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -33,9 +33,9 @@ class SecurityModule(private val context: Context) : Module {
 
     override val id = "security"
 
-    override val name = LocalizedString(R.string.section_security_name)
+    override val name = R.string.section_security_name.asText()
 
-    override val description = LocalizedString(R.string.section_security_description)
+    override val description = R.string.section_security_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_security.asImage()
 
@@ -91,14 +91,14 @@ class SecurityModule(private val context: Context) : Module {
                 elements = listOf(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             runCatching {
                                 securityPatchState.isDeviceFullyUpdated()
                             }.getOrNull()?.let {
                                 Element.Item(
                                     name = "is_device_fully_updated",
-                                    title = LocalizedString(R.string.security_is_device_fully_updated),
+                                    title = R.string.security_is_device_fully_updated.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -129,12 +129,12 @@ class SecurityModule(private val context: Context) : Module {
 
         return Element.Card(
             name = component,
-            title = LocalizedString(componentToStringResId.getValue(component)),
+            title = componentToStringResId.getValue(component).asText(),
             elements = listOfNotNull(
                 deviceSecurityPatchLevel?.let {
                     Element.Item(
                         name = "device_security_patch_level",
-                        title = LocalizedString(R.string.security_device_security_patch_level),
+                        title = R.string.security_device_security_patch_level.asText(),
                         value = Value(it.toString()),
                     )
                 },
@@ -145,7 +145,7 @@ class SecurityModule(private val context: Context) : Module {
                         }.getOrNull()?.let { publishedSecurityPatchLevel ->
                             Element.Item(
                                 name = "published_security_patch_level",
-                                title = LocalizedString(R.string.security_published_security_patch_level),
+                                title = R.string.security_published_security_patch_level.asText(),
                                 value = Value(
                                     publishedSecurityPatchLevel.map {
                                         it.toString()
@@ -163,7 +163,7 @@ class SecurityModule(private val context: Context) : Module {
                         }.getOrNull()?.let { patchedCves ->
                             Element.Item(
                                 name = "patched_cves",
-                                title = LocalizedString(R.string.security_patched_cves),
+                                title = R.string.security_patched_cves.asText(),
                                 value = Value(
                                     patchedCves.map { (severity, cves) ->
                                         cves.map {

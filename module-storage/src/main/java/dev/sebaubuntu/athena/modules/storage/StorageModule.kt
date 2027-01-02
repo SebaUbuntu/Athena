@@ -11,11 +11,11 @@ import android.os.StatFs
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.storage.models.EncryptionType
 import dev.sebaubuntu.athena.modules.systemproperties.utils.SystemProperties
@@ -29,9 +29,9 @@ class StorageModule : Module {
 
     override val id = "storage"
 
-    override val name = LocalizedString(R.string.section_storage_name)
+    override val name = R.string.section_storage_name.asText()
 
-    override val description = LocalizedString(R.string.section_storage_description)
+    override val description = R.string.section_storage_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_storage.asImage()
 
@@ -45,7 +45,7 @@ class StorageModule : Module {
                 elements = listOfNotNull(
                     Element.Card(
                         name = "internal_storage",
-                        title = LocalizedString(R.string.storage_internal_storage),
+                        title = R.string.storage_internal_storage.asText(),
                         elements = StatFs(Environment.getDataDirectory().absolutePath).let { statFs ->
                             val total = statFs.blockCountLong * statFs.blockSizeLong
                             val free = statFs.availableBlocksLong * statFs.blockSizeLong
@@ -53,17 +53,17 @@ class StorageModule : Module {
                             listOfNotNull(
                                 Element.Item(
                                     name = "total_space",
-                                    title = LocalizedString(R.string.storage_total_space),
+                                    title = R.string.storage_total_space.asText(),
                                     value = Value.Bytes(total),
                                 ),
                                 Element.Item(
                                     name = "available_space",
-                                    title = LocalizedString(R.string.storage_available_space),
+                                    title = R.string.storage_available_space.asText(),
                                     value = Value.Bytes(free),
                                 ),
                                 Element.Item(
                                     name = "used_space",
-                                    title = LocalizedString(R.string.storage_used_space),
+                                    title = R.string.storage_used_space.asText(),
                                     value = Value.Bytes(total - free),
                                 ),
                                 when (SystemProperties.getString("ro.crypto.state", "unknown")) {
@@ -73,7 +73,7 @@ class StorageModule : Module {
                                 }?.let {
                                     Element.Item(
                                         name = "is_encrypted",
-                                        title = LocalizedString(R.string.storage_is_encrypted),
+                                        title = R.string.storage_is_encrypted.asText(),
                                         value = Value(it),
                                     )
                                 },
@@ -85,7 +85,7 @@ class StorageModule : Module {
                                 }?.let {
                                     Element.Item(
                                         name = "encryption_type",
-                                        title = LocalizedString(R.string.storage_encryption_type),
+                                        title = R.string.storage_encryption_type.asText(),
                                         value = Value(it, encryptionTypeToStringResId),
                                     )
                                 },
@@ -95,7 +95,7 @@ class StorageModule : Module {
                     runCatching {
                         Element.Card(
                             name = "external_storage",
-                            title = LocalizedString(R.string.storage_external_storage),
+                            title = R.string.storage_external_storage.asText(),
                             elements = StatFs(Environment.getExternalStorageDirectory().absolutePath).let { statFs ->
                                 val total = statFs.blockCountLong * statFs.blockSizeLong
                                 val free = statFs.availableBlocksLong * statFs.blockSizeLong
@@ -103,27 +103,27 @@ class StorageModule : Module {
                                 listOf(
                                     Element.Item(
                                         name = "total_space",
-                                        title = LocalizedString(R.string.storage_total_space),
+                                        title = R.string.storage_total_space.asText(),
                                         value = Value.Bytes(total),
                                     ),
                                     Element.Item(
                                         name = "available_space",
-                                        title = LocalizedString(R.string.storage_available_space),
+                                        title = R.string.storage_available_space.asText(),
                                         value = Value.Bytes(free),
                                     ),
                                     Element.Item(
                                         name = "used_space",
-                                        title = LocalizedString(R.string.storage_used_space),
+                                        title = R.string.storage_used_space.asText(),
                                         value = Value.Bytes(total - free),
                                     ),
                                     Element.Item(
                                         name = "is_emulated",
-                                        title = LocalizedString(R.string.storage_is_emulated),
+                                        title = R.string.storage_is_emulated.asText(),
                                         value = Value(Environment.isExternalStorageEmulated()),
                                     ),
                                     Element.Item(
                                         name = "is_removable",
-                                        title = LocalizedString(R.string.storage_is_removable),
+                                        title = R.string.storage_is_removable.asText(),
                                         value = Value(Environment.isExternalStorageRemovable()),
                                     ),
                                 )
@@ -132,26 +132,26 @@ class StorageModule : Module {
                     }.getOrNull(),
                     Element.Card(
                         name = "system_partitions",
-                        title = LocalizedString(R.string.storage_system_partitions),
+                        title = R.string.storage_system_partitions.asText(),
                         elements = listOfNotNull(
                             SystemProperties.getBoolean("ro.apex.updatable")?.let {
                                 Element.Item(
                                     name = "has_updatable_apex",
-                                    title = LocalizedString(R.string.storage_has_updatable_apex),
+                                    title = R.string.storage_has_updatable_apex.asText(),
                                     value = Value(it),
                                 )
                             },
                             SystemProperties.getBoolean("ro.build.system_root_image")?.let {
                                 Element.Item(
                                     name = "uses_system_as_root",
-                                    title = LocalizedString(R.string.storage_uses_system_as_root),
+                                    title = R.string.storage_uses_system_as_root.asText(),
                                     value = Value(it),
                                 )
                             },
                             SystemProperties.getBoolean("ro.build.ab_update")?.let {
                                 Element.Item(
                                     name = "uses_ab",
-                                    title = LocalizedString(R.string.storage_uses_ab),
+                                    title = R.string.storage_uses_ab.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -160,14 +160,14 @@ class StorageModule : Module {
                             )?.split(",")?.let {
                                 Element.Item(
                                     name = "ab_ota_partitions",
-                                    title = LocalizedString(R.string.storage_ab_ota_partitions),
+                                    title = R.string.storage_ab_ota_partitions.asText(),
                                     value = Value(it.toTypedArray()),
                                 )
                             },
                             SystemProperties.getBoolean("ro.boot.dynamic_partitions")?.let {
                                 Element.Item(
                                     name = "uses_dynamic_partitions",
-                                    title = LocalizedString(R.string.storage_uses_dynamic_partitions),
+                                    title = R.string.storage_uses_dynamic_partitions.asText(),
                                     value = Value(it),
                                 )
                             },
@@ -175,28 +175,28 @@ class StorageModule : Module {
                                 ?.let {
                                     Element.Item(
                                         name = "uses_retrofitted_dynamic_partitions",
-                                        title = LocalizedString(R.string.storage_uses_retrofitted_dynamic_partitions),
+                                        title = R.string.storage_uses_retrofitted_dynamic_partitions.asText(),
                                         value = Value(it),
                                     )
                                 },
                             SystemProperties.getBoolean("ro.virtual_ab.enabled")?.let {
                                 Element.Item(
                                     name = "uses_virtual_ab",
-                                    title = LocalizedString(R.string.storage_uses_virtual_ab),
+                                    title = R.string.storage_uses_virtual_ab.asText(),
                                     value = Value(it),
                                 )
                             },
                             SystemProperties.getBoolean("ro.virtual_ab.retrofit")?.let {
                                 Element.Item(
                                     name = "uses_retrofitted_virtual_ab",
-                                    title = LocalizedString(R.string.storage_uses_retrofitted_virtual_ab),
+                                    title = R.string.storage_uses_retrofitted_virtual_ab.asText(),
                                     value = Value(it),
                                 )
                             },
                             SystemProperties.getBoolean("ro.virtual_ab.compression.enabled")?.let {
                                 Element.Item(
                                     name = "uses_compressed_virtual_ab",
-                                    title = LocalizedString(R.string.storage_uses_compressed_virtual_ab),
+                                    title = R.string.storage_uses_compressed_virtual_ab.asText(),
                                     value = Value(it),
                                 )
                             },

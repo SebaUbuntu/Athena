@@ -9,6 +9,7 @@ import android.content.Context
 import androidx.annotation.StringRes
 import dev.sebaubuntu.athena.core.R
 import dev.sebaubuntu.athena.core.ext.hasFlag
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.utils.BytesUtils
 import dev.sebaubuntu.athena.core.utils.FrequencyUtils
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -120,11 +121,11 @@ sealed class Value<T>(val value: T) {
 
     class String(
         value: kotlin.String,
-        private val localizedString: LocalizedString? = null,
+        private val text: Text? = null,
     ) : Value<kotlin.String>(value) {
         override fun getDisplayValue(
             context: Context,
-        ) = localizedString?.getString(context) ?: value
+        ) = text?.getString(context) ?: value
 
         override fun toJsonElement() = JsonPrimitive(value)
     }
@@ -237,23 +238,18 @@ sealed class Value<T>(val value: T) {
 
         operator fun invoke(
             value: kotlin.String,
-            localizedString: LocalizedString? = null,
-        ) = String(value, localizedString)
-
-        operator fun invoke(
-            value: kotlin.String,
-            @StringRes stringResId: Int,
-        ) = String(value, LocalizedString(stringResId))
+            text: Text? = null,
+        ) = String(value, text)
 
         operator fun invoke(
             value: kotlin.String,
             @StringRes stringResId: Int,
             vararg formatArgs: Any?,
-        ) = String(value, LocalizedString(stringResId, *formatArgs))
+        ) = String(value, stringResId.asText(*formatArgs))
 
         operator fun invoke(
-            localizedString: LocalizedString,
-        ) = String("", localizedString)
+            text: Text,
+        ) = String("", text)
 
         operator fun invoke(value: Array<kotlin.String>) = StringArray(value)
 

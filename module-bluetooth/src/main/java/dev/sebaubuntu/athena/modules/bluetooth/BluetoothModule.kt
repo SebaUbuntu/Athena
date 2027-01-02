@@ -14,11 +14,11 @@ import android.os.Build
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flowOf
@@ -36,9 +36,9 @@ class BluetoothModule(private val context: Context) : Module {
 
     override val id = "bluetooth"
 
-    override val name = LocalizedString(R.string.section_bluetooth_name)
+    override val name = R.string.section_bluetooth_name.asText()
 
-    override val description = LocalizedString(R.string.section_bluetooth_description)
+    override val description = R.string.section_bluetooth_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth.asImage()
 
@@ -61,16 +61,16 @@ class BluetoothModule(private val context: Context) : Module {
                     elements = listOfNotNull(
                         Element.Card(
                             name = "adapter",
-                            title = LocalizedString(R.string.bluetooth_adapter),
+                            title = R.string.bluetooth_adapter.asText(),
                             elements = listOfNotNull(
                                 Element.Item(
                                     name = "name",
-                                    title = LocalizedString(R.string.bluetooth_adapter_name),
+                                    title = R.string.bluetooth_adapter_name.asText(),
                                     value = Value(adapter.name),
                                 ),
                                 Element.Item(
                                     name = "mac_address",
-                                    title = LocalizedString(R.string.bluetooth_adapter_mac_address),
+                                    title = R.string.bluetooth_adapter_mac_address.asText(),
                                     value = Value(adapter.address),
                                 ),
                             ),
@@ -78,11 +78,11 @@ class BluetoothModule(private val context: Context) : Module {
                         adapter.bondedDevices.takeIf { it.isNotEmpty() }?.let {
                             Element.Card(
                                 name = "bonded_devices",
-                                title = LocalizedString(R.string.bluetooth_bonded_devices),
+                                title = R.string.bluetooth_bonded_devices.asText(),
                                 elements = adapter.bondedDevices.map {
                                     Element.Item(
                                         name = it.address,
-                                        title = LocalizedString(it.name),
+                                        title = it.name.asText(),
                                         image = dev.sebaubuntu.athena.core.R.drawable.ic_bluetooth
                                             .asImage(),
                                         value = Value(it.address),
@@ -92,11 +92,11 @@ class BluetoothModule(private val context: Context) : Module {
                         },
                         Element.Card(
                             name = "le",
-                            title = LocalizedString(R.string.bluetooth_le),
+                            title = R.string.bluetooth_le.asText(),
                             elements = listOf(
                                 Element.Item(
                                     name = "supported",
-                                    title = LocalizedString(R.string.bluetooth_le_supported),
+                                    title = R.string.bluetooth_le_supported.asText(),
                                     value = Value(
                                         context.packageManager.hasSystemFeature(
                                             PackageManager.FEATURE_BLUETOOTH_LE

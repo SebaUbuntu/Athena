@@ -9,11 +9,11 @@ import android.content.Context
 import dev.sebaubuntu.athena.core.models.Element
 import dev.sebaubuntu.athena.core.models.Error
 import dev.sebaubuntu.athena.core.models.Image.Companion.asImage
-import dev.sebaubuntu.athena.core.models.LocalizedString
 import dev.sebaubuntu.athena.core.models.Module
 import dev.sebaubuntu.athena.core.models.Resource
 import dev.sebaubuntu.athena.core.models.Result
 import dev.sebaubuntu.athena.core.models.Screen
+import dev.sebaubuntu.athena.core.models.Text.Companion.asText
 import dev.sebaubuntu.athena.core.models.Value
 import dev.sebaubuntu.athena.modules.systemproperties.utils.SystemProperties
 import dev.sebaubuntu.athena.modules.treble.models.TrebleInterface
@@ -29,9 +29,9 @@ class TrebleModule : Module {
 
     override val id = "treble"
 
-    override val name = LocalizedString(R.string.section_treble_name)
+    override val name = R.string.section_treble_name.asText()
 
-    override val description = LocalizedString(R.string.section_treble_description)
+    override val description = R.string.section_treble_description.asText()
 
     override val icon = dev.sebaubuntu.athena.core.R.drawable.ic_construction.asImage()
 
@@ -45,25 +45,25 @@ class TrebleModule : Module {
                 elements = listOf(
                     Element.Card(
                         name = "general",
-                        title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                        title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                         elements = listOfNotNull(
                             SystemProperties.getBoolean("ro.treble.enabled")?.let {
                                 Element.Item(
                                     name = "treble_enabled",
-                                    title = LocalizedString(R.string.treble_enabled),
+                                    title = R.string.treble_enabled.asText(),
                                     value = Value(it),
                                 )
                             },
                             SystemProperties.getString("ro.vndk.version")?.let {
                                 Element.Item(
                                     name = "vndk_version",
-                                    title = LocalizedString(R.string.treble_vndk_version),
+                                    title = R.string.treble_vndk_version.asText(),
                                     value = Value(it),
                                 )
                             },
                             Element.Item(
                                 name = "interfaces",
-                                title = LocalizedString(R.string.treble_interfaces),
+                                title = R.string.treble_interfaces.asText(),
                                 navigateTo = identifier / "interfaces",
                             ),
                         ),
@@ -82,11 +82,11 @@ class TrebleModule : Module {
                 .map { trebleInterfaces ->
                     val screen = Screen.ItemListScreen(
                         identifier = identifier,
-                        title = LocalizedString(R.string.treble_interfaces),
+                        title = R.string.treble_interfaces.asText(),
                         elements = trebleInterfaces.map { trebleInterface ->
                             Element.Item(
                                 name = trebleInterface.name,
-                                title = LocalizedString(trebleInterface.name),
+                                title = trebleInterface.name.asText(),
                                 navigateTo = identifier / trebleInterface.name,
                                 value = Value(
                                     trebleInterface.type,
@@ -129,20 +129,20 @@ class TrebleModule : Module {
         identifier: Resource.Identifier,
     ) = Screen.CardListScreen(
         identifier = identifier,
-        title = LocalizedString(name),
+        title = name.asText(),
         elements = listOf(
             Element.Card(
                 name = "general",
-                title = LocalizedString(dev.sebaubuntu.athena.core.R.string.general),
+                title = dev.sebaubuntu.athena.core.R.string.general.asText(),
                 elements = listOf(
                     Element.Item(
                         name = "name",
-                        title = LocalizedString(R.string.treble_interface_name),
+                        title = R.string.treble_interface_name.asText(),
                         value = Value(name),
                     ),
                     Element.Item(
                         name = "type",
-                        title = LocalizedString(R.string.treble_interface_type),
+                        title = R.string.treble_interface_type.asText(),
                         value = Value(
                             type,
                             trebleInterfaceTypeToStringResId,
@@ -153,7 +153,7 @@ class TrebleModule : Module {
                         is TrebleInterface.Hidl -> listOfNotNull(
                             Element.Item(
                                 name = "transport",
-                                title = LocalizedString(R.string.treble_interface_transport),
+                                title = R.string.treble_interface_transport.asText(),
                                 value = Value(
                                     transport,
                                     hidlInterfaceTransportTypeToStringResId,
@@ -162,69 +162,69 @@ class TrebleModule : Module {
                             serverProcessId?.let {
                                 Element.Item(
                                     name = "server_process_id",
-                                    title = LocalizedString(R.string.treble_interface_server_process_id),
+                                    title = R.string.treble_interface_server_process_id.asText(),
                                     value = Value(it),
                                 )
                             },
                             address?.let {
                                 Element.Item(
                                     name = "address",
-                                    title = LocalizedString(R.string.treble_interface_address),
+                                    title = R.string.treble_interface_address.asText(),
                                     value = Value(it),
                                 )
                             },
                             arch?.let {
                                 Element.Item(
                                     name = "arch",
-                                    title = LocalizedString(R.string.treble_interface_arch),
+                                    title = R.string.treble_interface_arch.asText(),
                                     value = Value(it),
                                 )
                             },
                             currentThreads?.let {
                                 Element.Item(
                                     name = "current_threads",
-                                    title = LocalizedString(R.string.treble_interface_current_threads),
+                                    title = R.string.treble_interface_current_threads.asText(),
                                     value = Value(it),
                                 )
                             },
                             maxThreads?.let {
                                 Element.Item(
                                     name = "max_threads",
-                                    title = LocalizedString(R.string.treble_interface_max_threads),
+                                    title = R.string.treble_interface_max_threads.asText(),
                                     value = Value(it),
                                 )
                             },
                             released?.let {
                                 Element.Item(
                                     name = "released",
-                                    title = LocalizedString(R.string.treble_interface_released),
+                                    title = R.string.treble_interface_released.asText(),
                                     value = Value(it),
                                 )
                             },
                             Element.Item(
                                 name = "in_device_manifest",
-                                title = LocalizedString(R.string.treble_interface_in_device_manifest),
+                                title = R.string.treble_interface_in_device_manifest.asText(),
                                 value = Value(inDeviceManifest),
                             ),
                             Element.Item(
                                 name = "in_device_compatibility_matrix",
-                                title = LocalizedString(R.string.treble_interface_in_device_compatibility_matrix),
+                                title = R.string.treble_interface_in_device_compatibility_matrix.asText(),
                                 value = Value(inDeviceCompatibilityMatrix),
                             ),
                             Element.Item(
                                 name = "in_framework_manifest",
-                                title = LocalizedString(R.string.treble_interface_in_framework_manifest),
+                                title = R.string.treble_interface_in_framework_manifest.asText(),
                                 value = Value(inFrameworkManifest),
                             ),
                             Element.Item(
                                 name = "in_framework_compatibility_matrix",
-                                title = LocalizedString(R.string.treble_interface_in_framework_compatibility_matrix),
+                                title = R.string.treble_interface_in_framework_compatibility_matrix.asText(),
                                 value = Value(inFrameworkCompatibilityMatrix),
                             ),
                             clientsProcessIds?.let {
                                 Element.Item(
                                     name = "clients_process_ids",
-                                    title = LocalizedString(R.string.treble_interface_clients_process_ids),
+                                    title = R.string.treble_interface_clients_process_ids.asText(),
                                     value = Value(it.toTypedArray()),
                                 )
                             },
